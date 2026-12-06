@@ -1,0 +1,20 @@
+{
+  "id": "./index.html",
+  "name": "telebirr",
+  "short_name": "telebirr",
+  "description": "telebirr digital wallet",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F8FA",
+  "theme_color": "#8CC63F",
+  "icons": [
+    {
+      "src": "assets/icons/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
