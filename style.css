@@ -556,14 +556,21 @@ body {
 .fixed-bottom-zone {
   position: relative;
   flex-shrink: 0;
-  padding-bottom: calc(58px + var(--safe-bottom));
+  padding-bottom: calc(126px + var(--safe-bottom));
   background-color: var(--surface-bg);
   z-index: 20;
 }
 
 .cta-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(58px + var(--safe-bottom));
+  width: 100%;
+  max-width: 430px;
   padding: 8px 40px 14px;
   background-color: var(--surface-bg);
+  transform: translateX(-50%);
+  z-index: 20;
 }
 
 .scan-qr-btn {
@@ -598,9 +605,9 @@ body {
 }
 
 .fab-pin {
-  position: absolute;
-  right: 12px;
-  bottom: calc(46px + var(--safe-bottom));
+  position: fixed;
+  right: max(12px, calc((100vw - 430px) / 2 + 12px));
+  bottom: calc(72px + var(--safe-bottom));
   width: 44px;
   height: 44px;
   border-radius: 50%;
