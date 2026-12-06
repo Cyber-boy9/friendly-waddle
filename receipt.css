@@ -109,7 +109,7 @@ main {
 }
 
 .success-label {
-  margin-bottom: 32px;
+  margin-bottom: 80px;
   font-size: 12px;
   font-weight: 400;
   color: var(--brand-green);
