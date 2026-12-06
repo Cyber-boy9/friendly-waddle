@@ -1,0 +1,331 @@
+:root {
+  --brand-green: #8CC63F;
+  --brand-green-dark: #74AD2E;
+  --active-blue: #0093E9;
+  --page-bg: #F4F5F7;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F242B;
+  --text-muted: #6B7280;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #E5E7EB;
+  font-family: 'Roboto', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.payment-page {
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--page-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top Lime Header */
+.payment-topbar {
+  background-color: var(--brand-green);
+  color: #FFFFFF;
+  padding: calc(12px + var(--safe-top)) 16px 12px;
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.payment-topbar-spacer {
+  width: 36px;
+  height: 36px;
+}
+
+.payment-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #FFFFFF;
+  letter-spacing: 0.1px;
+}
+
+.payment-search-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.payment-search-btn:active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.payment-search-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Scrollable Body */
+.payment-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Accordion Group Card */
+.payment-group {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.03);
+  overflow: hidden;
+}
+
+.payment-group-header {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border: none;
+  background-color: var(--card-bg);
+  color: #1F242B;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.payment-group.is-open .payment-group-header {
+  background-color: var(--active-blue);
+  color: #FFFFFF;
+}
+
+.payment-chevron {
+  width: 16px;
+  height: 16px;
+  color: #9CA3AF;
+  flex-shrink: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+}
+
+.payment-group.is-open .payment-chevron {
+  color: #FFFFFF;
+  transform: rotate(180deg);
+}
+
+/* Smooth Slide-Down / Slide-Up Panel */
+.payment-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.payment-group.is-open .payment-panel {
+  grid-template-rows: 1fr;
+}
+
+.payment-panel-inner {
+  overflow: hidden;
+}
+
+.payment-tiles-grid {
+  padding: 16px 10px 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 18px;
+  column-gap: 6px;
+  background-color: #FFFFFF;
+}
+
+.payment-tile {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  padding: 2px 2px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.payment-tile:active {
+  transform: scale(0.96);
+}
+
+.payment-tile-icon-wrap {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.payment-tile-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.payment-tile-label {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #374151;
+  line-height: 1.25;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Mid-List Promo Banner Carousel */
+.payment-ad-block {
+  padding: 4px 0;
+}
+
+.payment-ad-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.payment-ad-track {
+  display: flex;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.payment-ad-track.is-dragging {
+  transition: none;
+}
+
+.payment-ad-slide {
+  flex: 0 0 100%;
+  height: 112px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0A3828;
+}
+
+.payment-ad-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.payment-ad-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.payment-ad-dot {
+  width: 8.5px;
+  height: 8.5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brand-green);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.payment-ad-dot.is-active {
+  background-color: var(--brand-green);
+}
+
+/* Bottom Navigation Bar */
+.payment-bottom-nav {
+  background-color: var(--brand-green);
+  color: #FFFFFF;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(8px + var(--safe-bottom));
+  flex-shrink: 0;
+}
+
+.nav-item {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.nav-item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-item.is-active {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.nav-dot {
+  position: absolute;
+  top: -8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  border: 2px solid #FFFFFF;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.nav-item.is-active .nav-dot {
+  opacity: 1;
+  transform: scale(1);
+}

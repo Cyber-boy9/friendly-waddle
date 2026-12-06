@@ -1,0 +1,854 @@
+:root {
+  --brand-green: #8CC63F;
+  --cta-blue: #0072BC;
+  --ok-disabled: #CAE3B5;
+  --ok-active: #7AC143;
+  --page-bg: #F6F7F9;
+  --keypad-bg: #F3F4F6;
+  --key-bg: #FFFFFF;
+  --text-primary: #1F242B;
+  --text-muted: #9CA3AF;
+  --link-blue: #3B73B9;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background-color: #E5E7EB;
+  font-family: 'Roboto', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.amount-page {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--page-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top Header */
+.amount-topbar {
+  background-color: #F7F8FA;
+  padding: calc(12px + var(--safe-top)) 16px 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.amount-back-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #1A1E24;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.amount-back-btn:active {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.amount-back-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.amount-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1A1E24;
+  letter-spacing: 0.1px;
+}
+
+/* Scrollable / Interactive Main Body */
+.amount-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 6px;
+}
+
+/* Receiver Block */
+.receiver-header {
+  background-color: var(--page-bg);
+  padding: 16px 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.receiver-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background-color: #FFC815;
+  color: #FFFFFF;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.receiver-avatar svg {
+  width: 38px;
+  height: 38px;
+}
+
+.receiver-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.receiver-name {
+  font-size: 16.5px;
+  font-weight: 500;
+  color: #22262C;
+  line-height: 1.25;
+}
+
+.receiver-phone {
+  font-size: 14px;
+  font-weight: 400;
+  color: #6B7078;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+}
+
+/* Amount & Note Card */
+.amount-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border-radius: 14px;
+  margin: 0 12px;
+  padding: 18px 16px 12px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.03);
+}
+
+.amount-card-label {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #22262C;
+  margin-bottom: 18px;
+}
+
+.amount-field-row {
+  min-height: 38px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #F2F3F5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: text;
+  outline: none;
+}
+
+.amount-value-wrap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  flex: 1;
+  min-width: 0;
+}
+
+.amount-text {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1F242B;
+  letter-spacing: 0.3px;
+  word-break: break-all;
+}
+
+.amount-caret {
+  display: none;
+  width: 2px;
+  height: 25px;
+  background-color: var(--brand-green);
+  margin-left: 1px;
+  animation: caret-blink 1s step-end infinite;
+}
+
+.amount-caret.is-visible {
+  display: inline-block;
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.amount-currency {
+  font-size: 15px;
+  font-weight: 400;
+  color: #9CA3AF;
+  flex-shrink: 0;
+}
+
+.add-note-btn {
+  margin-top: 16px;
+  background: none;
+  border: none;
+  color: var(--link-blue);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.note-input-wrap {
+  margin-top: 10px;
+}
+
+.note-input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #1F242B;
+  outline: none;
+}
+
+.note-input:focus {
+  border-color: var(--brand-green);
+}
+
+/* Blank area below card to tap and bring back the keypad */
+.amount-blank-zone {
+  flex: 1;
+  min-height: 90px;
+  cursor: pointer;
+}
+
+/* =========================================
+   BUILT-IN SLIDE-DOWN NUMERIC KEYPAD
+   ========================================= */
+.keypad-dock {
+  position: relative;
+  flex-shrink: 0;
+  background-color: var(--keypad-bg);
+  padding: 4px 8px calc(8px + var(--safe-bottom));
+  z-index: 20;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  will-change: transform;
+}
+
+.keypad-dock.is-hidden {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.keypad-hide-btn {
+  width: 100%;
+  height: 24px;
+  background: none;
+  border: none;
+  color: #B0B5BD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 2px;
+}
+
+.keypad-hide-btn:active {
+  color: #6B7280;
+}
+
+.keypad-hide-btn svg {
+  width: 15px;
+  height: 9px;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 50px);
+  gap: 7px;
+}
+
+.key-btn {
+  background-color: var(--key-bg);
+  border: none;
+  border-radius: 8px;
+  color: #1F242B;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+  transition: transform 0.08s ease, background-color 0.1s ease;
+}
+
+.key-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  background-color: #E9ECEF;
+}
+
+.key-btn--backspace {
+  color: #374151;
+}
+
+.key-btn--backspace svg {
+  width: 24px;
+  height: 18px;
+}
+
+.key-btn--zero {
+  grid-column: span 2;
+}
+
+.key-btn--ok {
+  grid-row: span 3;
+  height: 100%;
+  background-color: var(--ok-disabled);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: not-allowed;
+}
+
+.key-btn--ok:not(:disabled) {
+  background-color: var(--ok-active);
+  cursor: pointer;
+}
+
+/* =========================================
+   LOADING PROGRESS OVERLAY (OK STEP)
+   ========================================= */
+.loading-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.48);
+  z-index: 65;
+  animation: sheet-fade-in 0.14s ease-out;
+}
+
+.loading-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 108px;
+  height: 108px;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 70;
+  animation: spinner-pop-in 0.14s ease-out;
+}
+
+.loading-backdrop[hidden],
+.loading-card[hidden] {
+  display: none;
+}
+
+@keyframes spinner-pop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.green-dots-spinner {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  animation: dots-orbit 1.15s linear infinite;
+}
+
+.green-dots-spinner span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7.5px;
+  height: 7.5px;
+  margin: -3.75px 0 0 -3.75px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+}
+
+.green-dots-spinner span:nth-child(1) { transform: rotate(0deg) translate(17px); opacity: 1; width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+.green-dots-spinner span:nth-child(2) { transform: rotate(45deg) translate(17px); opacity: 0.88; }
+.green-dots-spinner span:nth-child(3) { transform: rotate(90deg) translate(17px); opacity: 0.75; }
+.green-dots-spinner span:nth-child(4) { transform: rotate(135deg) translate(17px); opacity: 0.62; }
+.green-dots-spinner span:nth-child(5) { transform: rotate(180deg) translate(17px); opacity: 0.48; width: 6px; height: 6px; margin: -3px 0 0 -3px; }
+.green-dots-spinner span:nth-child(6) { transform: rotate(225deg) translate(17px); opacity: 0.34; width: 5.5px; height: 5.5px; margin: -2.75px 0 0 -2.75px; }
+.green-dots-spinner span:nth-child(7) { transform: rotate(270deg) translate(17px); opacity: 0.22; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+.green-dots-spinner span:nth-child(8) { transform: rotate(315deg) translate(17px); opacity: 0.14; width: 4.5px; height: 4.5px; margin: -2.25px 0 0 -2.25px; }
+
+@keyframes dots-orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* =========================================
+   BOTTOM SHEET TRANSFER CONFIRMATION
+   ========================================= */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.48);
+  z-index: 75;
+  animation: sheet-fade-in 0.16s ease-out;
+}
+
+.sheet-backdrop[hidden],
+.confirm-sheet[hidden] {
+  display: none;
+}
+
+@keyframes sheet-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.confirm-sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background-color: #F4F5F7;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  padding: 12px 14px calc(18px + var(--safe-bottom));
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
+  z-index: 80;
+  animation: sheet-slide-up 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheet-slide-up {
+  from {
+    transform: translate(-50%, 100%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 28px;
+}
+
+.sheet-close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #374151;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sheet-close-btn:active {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.sheet-close-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.sheet-hero {
+  text-align: center;
+  margin-top: 2px;
+  margin-bottom: 18px;
+}
+
+.sheet-recipient-title {
+  font-size: 16.5px;
+  font-weight: 500;
+  color: #1F242B;
+  margin-bottom: 10px;
+}
+
+.sheet-total-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+}
+
+.sheet-total-amount {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1A1E24;
+  line-height: 1.1;
+  letter-spacing: 0.2px;
+}
+
+.sheet-total-currency {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.sheet-breakdown-card,
+.sheet-method-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 14px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+.sheet-line-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.sheet-line-label {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: #525866;
+}
+
+.sheet-line-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1F242B;
+}
+
+.sheet-method-heading {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: #525866;
+  margin-bottom: 12px;
+}
+
+.sheet-method-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sheet-wallet-icon {
+  width: 30px;
+  height: 26px;
+  color: var(--brand-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sheet-wallet-icon svg {
+  width: 26px;
+  height: 22px;
+}
+
+.sheet-method-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sheet-method-name {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #1F242B;
+  line-height: 1.25;
+}
+
+.sheet-method-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6B7078;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+.sheet-check-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sheet-check-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sheet-footer {
+  margin-top: 14px;
+  padding: 0 2px;
+}
+
+.sheet-send-btn {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background-color: #8CC63F;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(140, 198, 63, 0.28);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.sheet-send-btn:active {
+  transform: scale(0.985);
+  background-color: #7BB432;
+}
+
+
+/* =========================================
+   ENTER PIN MODAL & 3-COLUMN KEYPAD
+   ========================================= */
+.pin-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 85;
+  animation: sheet-fade-in 0.15s ease-out;
+}
+
+.pin-modal-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.pin-backdrop[hidden],
+.pin-modal-layer[hidden] {
+  display: none;
+}
+
+.pin-card {
+  position: relative;
+  margin: 0 8px 36px;
+  padding: 18px 16px 36px;
+  background-color: #EFEFF1;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+  animation: pin-card-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pin-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pin-close-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #4B5563;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.pin-close-btn:active {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.pin-close-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.pin-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 500;
+  color: #22262C;
+  margin-top: 8px;
+}
+
+.pin-amount-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.pin-amount-value {
+  font-size: 29px;
+  font-weight: 700;
+  color: #1F242B;
+  line-height: 1.1;
+}
+
+.pin-amount-currency {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* 6 PIN Input Boxes */
+.pin-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+  padding: 0 2px;
+}
+
+.pin-box {
+  height: 48px;
+  border-radius: 6px;
+  background-color: #DCDDE0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.12s ease;
+}
+
+.pin-box.is-filled {
+  background-color: #D0D2D7;
+}
+
+.pin-box.is-filled::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #1F242B;
+}
+
+/* 3-Column Flat PIN Keypad with Thin Divider Strips */
+.pin-keypad {
+  width: 100%;
+  background-color: #D2D4D8;
+  gap: 1px;
+  border-top: 1px solid #D2D4D8;
+  padding-bottom: var(--safe-bottom);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 55px);
+  pointer-events: auto;
+  animation: pin-pad-slide 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pin-pad-slide {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.pin-key {
+  background-color: #EAEBED;
+  border: none;
+  color: #1F242B;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pin-key:active:not(.pin-key--empty) {
+  background-color: #D8DADF;
+}
+
+.pin-key--empty {
+  background-color: #DCDDE0;
+  cursor: default;
+  pointer-events: none;
+}
+
+.pin-key--backspace {
+  background-color: #DCDDE0;
+  color: #8E9299;
+}
+
+.pin-key--backspace:active {
+  background-color: #CED0D5;
+}
+
+.pin-key--backspace svg {
+  width: 24px;
+  height: 18px;
+}

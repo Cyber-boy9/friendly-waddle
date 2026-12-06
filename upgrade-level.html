@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Upgrade Level — telebirr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="upgrade-level.css" />
+</head>
+<body>
+  <div class="upgrade-page">
+    <!-- Top Header -->
+    <header class="upgrade-topbar">
+      <button type="button" class="upgrade-back-btn" id="upgradeBackBtn" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <h1 class="upgrade-title">Upgrade Level</h1>
+    </header>
+
+    <!-- Main Body -->
+    <main class="upgrade-main">
+      <button type="button" class="upgrade-option-card" id="nationalIdUpgradeBtn">
+        <div class="upgrade-id-badge" aria-hidden="true">ID</div>
+
+        <div class="upgrade-option-text">
+          <div class="upgrade-option-title">National ID Upgrade</div>
+          <p class="upgrade-option-desc">
+            Prompt message for selecting National ID for information upgrade
+          </p>
+        </div>
+
+        <svg class="upgrade-chevron" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 2L8 8L2 14" />
+        </svg>
+      </button>
+    </main>
+
+    <!-- Entry Loading Spinner Overlay -->
+    <div class="upgrade-loading-backdrop" id="upgradeLoadingBackdrop"></div>
+    <div class="upgrade-loading-card" id="upgradeLoadingModal" role="status" aria-live="polite" aria-label="Loading upgrade options">
+      <div class="green-dots-spinner" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="upgrade-level.js"></script>
+</body>
+</html>

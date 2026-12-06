@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Send Money to Individual — telebirr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="send-individual.css" />
+</head>
+<body>
+  <div class="send-page">
+    <!-- Top Header -->
+    <header class="send-topbar">
+      <button type="button" class="send-back-btn" id="sendBackBtn" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <h1 class="send-title">Send Money to Individual</h1>
+    </header>
+
+    <!-- Main Scrollable Body -->
+    <main class="send-content">
+      <!-- Swipeable + Auto-Advancing Banner Carousel -->
+      <section class="send-banner-section" aria-label="Promotions">
+        <div class="send-banner-viewport" id="sendBannerViewport">
+          <div class="send-banner-track" id="sendBannerTrack">
+            <div class="send-banner-slide" data-slide="0">
+              <img src="assets/banners/zemenn.jpg" alt="Zemen GEBEYA — Where Ethiopia Shops Digitally" class="send-banner-img" />
+            </div>
+            <div class="send-banner-slide" data-slide="1">
+              <img src="assets/banners/fayda.jpg" alt="Link your telebirr with FAYDA" class="send-banner-img" />
+            </div>
+          </div>
+        </div>
+
+        <div class="send-banner-dots" id="sendBannerDots" role="tablist" aria-label="Banner slides">
+          <button type="button" class="send-banner-dot is-active" data-index="0" aria-label="Slide 1"></button>
+          <button type="button" class="send-banner-dot" data-index="1" aria-label="Slide 2"></button>
+        </div>
+      </section>
+
+      <!-- Mobile Number Card -->
+      <section class="phone-card" aria-label="Enter Mobile Number">
+        <label for="mobileInput" class="phone-card-label">Please Enter Mobile Number</label>
+
+        <div class="phone-input-box" id="phoneInputBox">
+                    <div class="phone-matched-name" id="matchedContactName" aria-live="polite"></div>
+
+          <span class="phone-prefix">+251</span>
+          <input
+            type="tel"
+            id="mobileInput"
+            class="phone-input"
+            inputmode="numeric"
+            maxlength="9"
+            placeholder=""
+            autocomplete="tel-national"
+          />
+
+          <button type="button" class="phone-tool-btn" id="pasteNumberBtn" aria-label="Paste phone number">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2" />
+              <path d="M15 5h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2" />
+              <rect x="8" y="3" width="8" height="4" rx="1" />
+            </svg>
+          </button>
+
+          <button type="button" class="phone-tool-btn" id="contactsBtn" aria-label="Choose from contacts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <line x1="2" y1="7" x2="4" y2="7" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="2" y1="17" x2="4" y2="17" />
+              <circle cx="12.5" cy="9.5" r="2.2" />
+              <path d="M8.8 16.5c.7-1.8 2.1-2.7 3.7-2.7s3 .9 3.7 2.7" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="send-next-btn" id="sendNextBtn" disabled>Next</button>
+      </section>
+
+      <!-- Recent Receivers Section -->
+      <section class="recent-section" aria-label="Recent Receivers">
+        <div class="recent-header">
+          <h2 class="recent-heading">Recent</h2>
+          <button type="button" class="recent-clear-btn" id="clearRecentBtn" aria-label="Clear recent receivers">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <line x1="10" y1="11" x2="10" y2="17" />
+              <line x1="14" y1="11" x2="14" y2="17" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Populated List Card -->
+        <div class="recent-list-card" id="recentListCard"></div>
+
+        <!-- Empty State (Shown when no recent receivers exist) -->
+        <div class="recent-empty" id="recentEmpty" hidden>
+          <div class="empty-badge-wrap" aria-hidden="true">
+            <svg class="empty-card-svg" viewBox="0 0 120 110" fill="none">
+              <!-- Back stacked page -->
+              <rect x="44" y="10" width="44" height="58" rx="6" fill="#5D9B1E" opacity="0.65" />
+              <!-- Front green check card -->
+              <rect x="26" y="16" width="54" height="68" rx="7" fill="#8DC63F" />
+              <!-- Checkmark -->
+              <path d="M40 51L49 60L66 41" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Bottom-right yellow/orange sad badge -->
+              <circle cx="81" cy="76" r="23" fill="#F8A825" />
+              <!-- Sad eyes (x / tilted lines) -->
+              <path d="M71 69L77 75M77 69L71 75" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+              <path d="M85 69L91 75M91 69L85 75" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+              <!-- Frown arc -->
+              <path d="M74 86C76.5 82.5 85.5 82.5 88 86" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="empty-label">No recent receiver</p>
+        </div>
+      </section>
+    </main>
+    
+        <!-- Loading Progress Backdrop & Centered Spinner Card -->
+    <div class="loading-backdrop" id="sendLoadingBackdrop" hidden></div>
+    <div class="loading-card" id="sendLoadingModal" role="status" aria-live="polite" aria-label="Verifying mobile number" hidden>
+      <div class="green-dots-spinner" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+  </div>
+  
+  <script src="wallet.js"></script>
+  <script src="send-individual.js"></script>
+</body>
+</html>

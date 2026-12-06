@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Transaction Receipt — telebirr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="receipt.css" />
+</head>
+<body>
+  <div class="receipt-page" id="receiptPage">
+    <!-- Top Download & Share Bar -->
+    <header class="receipt-topbar">
+      <button type="button" class="receipt-top-action" id="downloadReceiptBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <polyline points="7.5 10.5 12 15 16.5 10.5" />
+          <path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16" />
+        </svg>
+        <span>Download</span>
+      </button>
+
+      <button type="button" class="receipt-top-action" id="shareReceiptBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.7" />
+          <circle cx="6" cy="12" r="2.7" />
+          <circle cx="18" cy="19" r="2.7" />
+          <line x1="8.4" y1="10.7" x2="15.6" y2="6.3" />
+          <line x1="8.4" y1="13.3" x2="15.6" y2="17.7" />
+        </svg>
+        <span>Share</span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Receipt Content -->
+    <main class="receipt-body">
+      <!-- Green Checkmark & Amount Hero -->
+      <section class="receipt-hero" aria-label="Transaction Status">
+        <div class="success-badge" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6.5 14.5 11.8 19.8 21.8 9.2" />
+          </svg>
+        </div>
+
+        <div class="success-label">Successful</div>
+
+        <div class="receipt-amount-wrap">
+          <span class="receipt-amount-value" id="receiptAmount">-51.00</span>
+          <span class="receipt-amount-currency">(ETB)</span>
+        </div>
+      </section>
+
+      <div class="receipt-divider"></div>
+
+      <!-- Key-Value Details -->
+      <section class="receipt-details" aria-label="Transaction Details">
+        <div class="receipt-row">
+          <span class="receipt-key">Transaction Time:</span>
+          <span class="receipt-val" id="receiptTime">2026/11/29 12:03:34</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-key">Transaction Type:</span>
+          <span class="receipt-val" id="receiptType">Transfer Money</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-key">Transaction To:</span>
+          <span class="receipt-val" id="receiptTo">Adisu</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-key">Transaction Number:</span>
+          <span class="receipt-val" id="receiptNumber">DKT2T4GHCO</span>
+        </div>
+
+        <div class="receipt-qr-row">
+          <button type="button" class="receipt-qr-btn" id="receiptQrBtn">
+            <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="6" height="6" rx="0.8" />
+              <rect x="13" y="3" width="6" height="6" rx="0.8" />
+              <rect x="3" y="13" width="6" height="6" rx="0.8" />
+              <path d="M13 13h2.5v2.5H13zM17 13h2v2h-2zM13 17h2v2h-2zM16.5 16.5H19V19h-2.5z" fill="currentColor" stroke="none" />
+            </svg>
+            <span>QR Code</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Swipeable + Auto-Advancing Banner Carousel -->
+      <section class="receipt-banner-section" aria-label="Promotions">
+        <div class="receipt-banner-viewport" id="receiptBannerViewport">
+          <div class="receipt-banner-track" id="receiptBannerTrack">
+            <div class="receipt-banner-slide" data-slide="0" data-ad="zemen">
+              <img src="assets/banners/zemenn.jpg" alt="Zemen GEBEYA — Where Ethiopia Shops Digitally" class="receipt-banner-img" />
+            </div>
+            <div class="receipt-banner-slide" data-slide="1" data-ad="fayda">
+              <img src="assets/banners/fayda.jpg" alt="Link your telebirr with FAYDA" class="receipt-banner-img" />
+            </div>
+          </div>
+        </div>
+
+        <div class="receipt-banner-dots" id="receiptBannerDots" role="tablist" aria-label="Banner slides">
+          <button type="button" class="receipt-banner-dot is-active" data-index="0" aria-label="Slide 1"></button>
+          <button type="button" class="receipt-banner-dot" data-index="1" aria-label="Slide 2"></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Centered Finished Button -->
+    <footer class="receipt-footer">
+      <button type="button" class="receipt-finished-btn" id="finishedBtn">Finished</button>
+    </footer>
+
+    <!-- QR Code Popover Modal -->
+    <div class="qr-modal-backdrop" id="qrModalBackdrop" hidden></div>
+    <div class="qr-modal-card" id="qrModalCard" role="dialog" aria-modal="true" aria-label="Transaction QR Code" hidden>
+      <div class="qr-modal-title">Transaction QR Code</div>
+      <canvas id="receiptQrCanvas" width="180" height="180"></canvas>
+      <div class="qr-modal-ref" id="qrModalRef">DKT2T4GHCO</div>
+      <button type="button" class="qr-modal-close" id="closeQrModalBtn">Close</button>
+    </div>
+    
+        <!-- Custom Bottom Save Toast -->
+    <div class="receipt-save-toast" id="receiptSaveToast" role="status" aria-live="polite" hidden></div>
+
+  </div>
+  
+  <script src="wallet.js"></script>
+  <script src="receipt.js"></script>
+</body>
+</html>

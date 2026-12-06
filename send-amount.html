@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Send Money — telebirr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="send-amount.css" />
+</head>
+<body>
+  <div class="amount-page" id="amountPage">
+    <!-- Top Header -->
+    <header class="amount-topbar">
+      <button type="button" class="amount-back-btn" id="amountBackBtn" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <h1 class="amount-title">Send Money</h1>
+    </header>
+
+    <!-- Scrollable / Interactive Body -->
+    <main class="amount-body" id="amountBody">
+      <!-- Receiver Summary -->
+      <section class="receiver-header" aria-label="Receiver Information">
+        <div class="receiver-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8.2" r="4.1" />
+            <path d="M4.5 20.5c0-3.7 3.4-6.2 7.5-6.2s7.5 2.5 7.5 6.2v1H4.5v-1z" />
+          </svg>
+        </div>
+        <div class="receiver-meta">
+          <div class="receiver-name" id="receiverName">Faven</div>
+          <div class="receiver-phone" id="receiverPhone">251925698084</div>
+        </div>
+      </section>
+
+      <!-- Amount & Optional Note Card (stretches down to the keypad hide button) -->
+      <section class="amount-card" id="amountCard">
+        <label for="amountDisplay" class="amount-card-label">Amount</label>
+
+        <div class="amount-field-row" id="amountFieldTrigger" role="button" tabindex="0" aria-label="Enter amount in ETB">
+          <div class="amount-value-wrap">
+            <span class="amount-text" id="amountDisplay"></span>
+            <span class="amount-caret is-visible" id="amountCaret" aria-hidden="true"></span>
+          </div>
+          <span class="amount-currency">(ETB)</span>
+        </div>
+
+        <button type="button" class="add-note-btn" id="addNoteBtn">Add notes (optional)</button>
+
+        <div class="note-input-wrap" id="noteInputWrap" hidden>
+          <input
+            type="text"
+            class="note-input"
+            id="noteInput"
+            maxlength="80"
+            placeholder="Write a note..."
+          />
+        </div>
+
+        <!-- Blank white space inside card to tap and reopen keypad -->
+        <div class="amount-blank-zone" id="blankReopenZone" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <!-- Built-In Slide-Down Numeric Keypad -->
+    <section class="keypad-dock" id="keypadDock" aria-label="Numeric Keypad">
+      <button type="button" class="keypad-hide-btn" id="hideKeypadBtn" aria-label="Hide keyboard">
+        <svg viewBox="0 0 18 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2 2 9 9 16 2" />
+        </svg>
+      </button>
+
+      <div class="keypad-grid">
+        <!-- Row 1 -->
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn key-btn--backspace" id="backspaceKey" aria-label="Delete digit">
+          <svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 2.5H24a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L2.5 10l7-7.5Z" />
+            <line x1="13" y1="7.5" x2="18.5" y2="12.5" />
+            <line x1="18.5" y1="7.5" x2="13" y2="12.5" />
+          </svg>
+        </button>
+
+        <!-- Row 2 -->
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+
+        <!-- Tall OK Button spanning Row 2–4 -->
+        <button type="button" class="key-btn key-btn--ok" id="okKey" disabled>OK</button>
+
+        <!-- Row 3 -->
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+
+        <!-- Row 4 -->
+        <button type="button" class="key-btn key-btn--zero" data-key="0">0</button>
+        <button type="button" class="key-btn" data-key=".">.</button>
+      </div>
+    </section>
+    
+        <!-- Loading Progress Backdrop & Centered Spinner Card -->
+    <div class="loading-backdrop" id="sendLoadingBackdrop" hidden></div>
+    <div class="loading-card" id="sendLoadingModal" role="status" aria-live="polite" aria-label="Processing transfer" hidden>
+      <div class="green-dots-spinner" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet Transfer Confirmation Modal -->
+    <div class="sheet-backdrop" id="confirmSheetBackdrop" hidden></div>
+    <section class="confirm-sheet" id="confirmSheet" role="dialog" aria-modal="true" aria-label="Confirm Transfer" hidden>
+      <div class="sheet-header">
+        <button type="button" class="sheet-close-btn" id="closeSheetBtn" aria-label="Close confirmation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-hero">
+        <h2 class="sheet-recipient-title" id="sheetRecipientTitle">Send Money to Faven</h2>
+        <div class="sheet-total-wrap">
+          <span class="sheet-total-amount" id="sheetTotalAmount">3.00</span>
+          <span class="sheet-total-currency">ETB</span>
+        </div>
+      </div>
+
+      <div class="sheet-breakdown-card">
+        <div class="sheet-line-row">
+          <span class="sheet-line-label">Original Amount</span>
+          <span class="sheet-line-value" id="sheetOriginalAmount">2.00ETB</span>
+        </div>
+        <div class="sheet-line-row">
+          <span class="sheet-line-label">Service fee</span>
+          <span class="sheet-line-value" id="sheetServiceFee">1.00ETB</span>
+        </div>
+      </div>
+
+      <div class="sheet-method-card">
+        <div class="sheet-method-heading">Payment Method</div>
+        <div class="sheet-method-row">
+          <div class="sheet-wallet-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 24" fill="currentColor">
+              <path d="M4 4h18a3 3 0 0 1 3 3v2h-5a4 4 0 0 0 0 8h5v2a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm17 7.5a1.5 1.5 0 1 0 0 3h5v-3h-5z" />
+            </svg>
+          </div>
+          <div class="sheet-method-info">
+            <div class="sheet-method-name">Balance</div>
+            <div class="sheet-method-sub" id="sheetAvailableBalance">(Available Balance:3.98ETB)</div>
+          </div>
+          <div class="sheet-check-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+                <div class="sheet-footer">
+        <div class="sheet-error-msg" id="sheetErrorMsg" role="alert" hidden>Insufficient balance</div>
+        <button type="button" class="sheet-send-btn" id="confirmSendBtn">Send</button>
+      </div>
+
+        <button type="button" class="sheet-send-btn" id="confirmSendBtn">Send</button>
+      </div>
+    </section>
+    
+        <!-- Enter PIN Backdrop, Card & 3-Column PIN Keypad -->
+    <div class="pin-backdrop" id="pinBackdrop" hidden></div>
+    <section class="pin-modal-layer" id="pinModalLayer" role="dialog" aria-modal="true" aria-label="Enter PIN" hidden>
+      <div class="pin-card">
+        <button type="button" class="pin-close-btn" id="closePinBtn" aria-label="Close PIN entry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+
+        <h2 class="pin-title">Enter PIN</h2>
+
+        <div class="pin-amount-wrap">
+          <span class="pin-amount-value" id="pinTotalAmount">2.00</span>
+          <span class="pin-amount-currency">ETB</span>
+        </div>
+
+        <div class="pin-boxes" id="pinBoxes" aria-label="6-digit PIN">
+          <span class="pin-box" data-index="0"></span>
+          <span class="pin-box" data-index="1"></span>
+          <span class="pin-box" data-index="2"></span>
+          <span class="pin-box" data-index="3"></span>
+          <span class="pin-box" data-index="4"></span>
+          <span class="pin-box" data-index="5"></span>
+        </div>
+      </div>
+
+      <div class="pin-keypad" aria-label="PIN Keypad">
+        <button type="button" class="pin-key" data-pin-key="1">1</button>
+        <button type="button" class="pin-key" data-pin-key="2">2</button>
+        <button type="button" class="pin-key" data-pin-key="3">3</button>
+
+        <button type="button" class="pin-key" data-pin-key="4">4</button>
+        <button type="button" class="pin-key" data-pin-key="5">5</button>
+        <button type="button" class="pin-key" data-pin-key="6">6</button>
+
+        <button type="button" class="pin-key" data-pin-key="7">7</button>
+        <button type="button" class="pin-key" data-pin-key="8">8</button>
+        <button type="button" class="pin-key" data-pin-key="9">9</button>
+
+        <span class="pin-key pin-key--empty" aria-hidden="true"></span>
+        <button type="button" class="pin-key" data-pin-key="0">0</button>
+        <button type="button" class="pin-key pin-key--backspace" id="pinBackspaceBtn" aria-label="Delete PIN digit">
+          <svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 2.5H24a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L2.5 10l7-7.5Z" />
+            <line x1="13" y1="7.5" x2="18.5" y2="12.5" />
+            <line x1="18.5" y1="7.5" x2="13" y2="12.5" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+
+  </div>
+  
+  <script src="wallet.js"></script>
+  <script src="send-amount.js"></script>
+</body>
+</html>

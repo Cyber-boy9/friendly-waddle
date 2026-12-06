@@ -1,0 +1,529 @@
+:root {
+  --brand-green: #8CC63F;
+  --brand-green-dark: #74AD2D;
+  --cta-sky: #C7E3F6;
+  --cta-blue: #0072BC;
+  --page-bg: #F6F7F9;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F242B;
+  --text-muted: #7C828D;
+  --divider: #EFEFEF;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #E5E7EB;
+  font-family: 'Roboto', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.send-page {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--page-bg);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(16px + var(--safe-bottom));
+}
+
+/* Top Header */
+.send-topbar {
+  background-color: #FFFFFF;
+  padding: calc(12px + var(--safe-top)) 16px 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  flex-shrink: 0;
+}
+
+.send-back-btn {
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  color: #1A1E24;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.send-back-btn:active {
+  background-color: #F3F4F6;
+}
+
+.send-back-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.send-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1E24;
+  letter-spacing: 0.1px;
+}
+
+/* Scrollable Content */
+.send-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 12px 24px;
+}
+
+/* =========================================
+   1. SWIPEABLE LOOPING BANNER CAROUSEL
+   ========================================= */
+.send-banner-section {
+  margin-bottom: 11px;
+}
+
+.send-banner-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.send-banner-track {
+  display: flex;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.send-banner-track.is-dragging {
+  transition: none;
+}
+
+.send-banner-slide {
+  flex: 0 0 100%;
+  height: 70px;
+ border-radius: 8px;
+  overflow: hidden;
+  background: #0A3828;
+}
+
+.send-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.send-banner-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.send-banner-dot {
+  width: 8.5px;
+  height: 8.5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brand-green);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.send-banner-dot.is-active {
+  background-color: var(--brand-green);
+}
+
+/* =========================================
+   2. MOBILE NUMBER INPUT CARD
+   ========================================= */
+.phone-card {
+  background-color: var(--card-bg);
+  border-radius: 14px;
+  padding: 16px 14px 18px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.03);
+}
+
+.phone-card-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #22262C;
+  margin-bottom: 14px;
+}
+
+.phone-input-box {
+  height: 40px;
+  border: 1.6px solid var(--brand-green);
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 12px;
+  gap: 8px;
+}
+
+.phone-prefix {
+  font-size: 13px;
+  font-weight: 400;
+  color: #1F242B;
+  padding-right: 10px;
+  border-right: 1px solid #D9DCE2;
+  line-height: 1.2;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.phone-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: #1F242B;
+  caret-color: var(--brand-green);
+}
+
+.phone-tool-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--brand-green);
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.phone-tool-btn:active {
+  background-color: rgba(140, 198, 63, 0.12);
+}
+
+.phone-tool-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Next Button */
+.send-next-btn {
+  width: 100%;
+  height: 46px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--cta-sky);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: not-allowed;
+  transition: background-color 0.16s ease, transform 0.1s ease;
+}
+
+.send-next-btn.is-ready,
+.send-next-btn:not(:disabled) {
+  background-color: var(--cta-blue);
+  cursor: pointer;
+}
+
+.send-next-btn:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+/* =========================================
+   3. RECENT RECEIVERS SECTION
+   ========================================= */
+.recent-section {
+  margin-top: 22px;
+}
+
+.recent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 10px;
+}
+
+.recent-heading {
+  font-size: 12px;
+  font-weight: 500;
+  color: #22262C;
+}
+
+.recent-clear-btn {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: #7D838E;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.recent-clear-btn:active {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.recent-clear-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Populated List Card */
+.recent-list-card {
+  background-color: var(--card-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.03);
+}
+
+.recent-item {
+  width: 100%;
+  background: #FFFFFF;
+  border: none;
+  border-bottom: 1px solid #F2F3F5;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.recent-item:last-child {
+  border-bottom: none;
+}
+
+.recent-item:active {
+  background-color: #F8F9FB;
+}
+
+/* Yellow Rounded Square Avatar Badge */
+.recent-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: #FFC815;
+  color: #FFFFFF;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.recent-avatar svg {
+  width: 25px;
+  height: 25px;
+}
+
+.recent-name {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 400;
+  color: #22262C;
+}
+
+.recent-chevron {
+  width: 9px;
+  height: 14px;
+  color: #C2C6CE;
+  flex-shrink: 0;
+}
+
+/* Empty State */
+.recent-empty {
+  padding: 28px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.recent-empty[hidden] {
+  display: none;
+}
+
+.empty-badge-wrap {
+  width: 112px;
+  height: 102px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.empty-card-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.empty-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #6B7078;
+}
+
+
+/* =========================================
+   LOADING PROGRESS OVERLAY (NEXT STEP)
+   ========================================= */
+.loading-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 65;
+  animation: loading-fade-in 0.14s ease-out;
+}
+
+.loading-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 108px;
+  height: 108px;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 70;
+  animation: loading-pop-in 0.14s ease-out;
+}
+
+.loading-backdrop[hidden],
+.loading-card[hidden] {
+  display: none;
+}
+
+@keyframes loading-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes loading-pop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Revolving Ring of Lime-Green Dots */
+.green-dots-spinner {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  animation: dots-orbit 1.15s linear infinite;
+}
+
+.green-dots-spinner span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7.5px;
+  height: 7.5px;
+  margin: -3.75px 0 0 -3.75px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+}
+
+.green-dots-spinner span:nth-child(1) {
+  transform: rotate(0deg) translate(17px);
+  opacity: 1;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+}
+
+.green-dots-spinner span:nth-child(2) {
+  transform: rotate(45deg) translate(17px);
+  opacity: 0.88;
+}
+
+.green-dots-spinner span:nth-child(3) {
+  transform: rotate(90deg) translate(17px);
+  opacity: 0.75;
+}
+
+.green-dots-spinner span:nth-child(4) {
+  transform: rotate(135deg) translate(17px);
+  opacity: 0.62;
+}
+
+.green-dots-spinner span:nth-child(5) {
+  transform: rotate(180deg) translate(17px);
+  opacity: 0.48;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+}
+
+.green-dots-spinner span:nth-child(6) {
+  transform: rotate(225deg) translate(17px);
+  opacity: 0.34;
+  width: 5.5px;
+  height: 5.5px;
+  margin: -2.75px 0 0 -2.75px;
+}
+
+.green-dots-spinner span:nth-child(7) {
+  transform: rotate(270deg) translate(17px);
+  opacity: 0.22;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+}
+
+.green-dots-spinner span:nth-child(8) {
+  transform: rotate(315deg) translate(17px);
+  opacity: 0.14;
+  width: 4.5px;
+  height: 4.5px;
+  margin: -2.25px 0 0 -2.25px;
+}
+
+@keyframes dots-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

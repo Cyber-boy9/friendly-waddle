@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#8CC63F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Payment — telebirr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="payment.css" />
+</head>
+<body>
+  <div class="payment-page">
+    <!-- Top Lime Header -->
+    <header class="payment-topbar">
+      <div class="payment-topbar-spacer" aria-hidden="true"></div>
+      <h1 class="payment-title">Payment</h1>
+      <button type="button" class="payment-search-btn" id="paymentSearchBtn" aria-label="Search payments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5" />
+          <line x1="20" y1="20" x2="16.5" y2="16.5" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Scrollable Categories + Ad Banner -->
+    <main class="payment-scroll" id="paymentScroll">
+      <div class="payment-list" id="paymentAccordionList">
+        <!-- Categories and mid-list banner are rendered dynamically by payment.js -->
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="payment-bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item" data-nav="home">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="nav-item is-active" data-nav="payment" aria-current="page">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="5" width="16" height="11" rx="2" />
+          <line x1="2.5" y1="9" x2="18.5" y2="9" />
+          <circle cx="18.5" cy="16.5" r="3" />
+        </svg>
+        <span>Payment</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="apps">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2" />
+          <rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2" />
+          <rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2" />
+          <rect x="14" y="14" width="6.5" height="6.5" rx="1.2" />
+        </svg>
+        <span>Apps</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="engage">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z" />
+          <circle cx="8.8" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="15.2" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Engage</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="account">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="3.8" />
+          <path d="M4.5 20c0-3.4 3.4-5.7 7.5-5.7s7.5 2.3 7.5 5.7" />
+        </svg>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="payment.js"></script>
+</body>
+</html>

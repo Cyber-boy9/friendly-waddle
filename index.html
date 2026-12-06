@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#8CC63F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>telebirr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop & Language Dropdown Menu -->
+    <div class="lang-backdrop" id="langBackdrop" hidden></div>
+    <div class="lang-menu" id="langMenu" role="menu" aria-label="Select Language" hidden>
+      <button type="button" class="lang-option is-selected" role="menuitemradio" aria-checked="true" data-lang="en" data-code="Eng">
+        English
+      </button>
+      <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="am" data-code="አማ">
+        አማርኛ
+      </button>
+      <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="om" data-code="Oro">
+        Afaan Oromoo
+      </button>
+      <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="ti" data-code="ትግ">
+        ትግርኛ
+      </button>
+      <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="so" data-code="Som">
+        Af Somali
+      </button>
+    </div>
+    
+        <!-- Send Money Modal Backdrop & Popover -->
+    <div class="send-modal-backdrop" id="sendMoneyBackdrop" hidden></div>
+    <div class="send-modal-card" id="sendMoneyModal" role="dialog" aria-modal="true" aria-label="Send Money Options" hidden>
+      <button type="button" class="send-modal-option" data-send-target="individual">
+        <div class="send-modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Upward transfer arrow -->
+            <line x1="17" y1="3" x2="17" y2="11" />
+            <polyline points="13.5 6.5 17 3 20.5 6.5" />
+            <!-- Wallet body -->
+            <path d="M7 11h20a3 3 0 0 1 3 3v3h-5a3 3 0 0 0 0 6h5v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z" />
+            <!-- Clasp -->
+            <rect x="23" y="17" width="8" height="6" rx="1.5" />
+            <circle cx="26.2" cy="20" r="0.9" fill="currentColor" stroke="none" />
+            <!-- Individual person inside/left -->
+            <circle cx="13" cy="21" r="2.5" />
+            <path d="M8.5 27.5c0-2.1 2-3.5 4.5-3.5s4.5 1.4 4.5 3.5" />
+          </svg>
+        </div>
+        <span class="send-modal-label">To<br />Individual</span>
+      </button>
+
+      <button type="button" class="send-modal-option" data-send-target="group">
+        <div class="send-modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Upward transfer arrow -->
+            <line x1="17" y1="3" x2="17" y2="11" />
+            <polyline points="13.5 6.5 17 3 20.5 6.5" />
+            <!-- Wallet body -->
+            <path d="M7 11h20a3 3 0 0 1 3 3v3h-5a3 3 0 0 0 0 6h5v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z" />
+            <!-- Clasp -->
+            <rect x="23" y="17" width="8" height="6" rx="1.5" />
+            <circle cx="26.2" cy="20" r="0.9" fill="currentColor" stroke="none" />
+            <!-- Group icons -->
+            <circle cx="11.5" cy="21.5" r="2.2" />
+            <path d="M7.5 27.5c0-1.8 1.8-3 4-3s4 1.2 4 3" />
+            <circle cx="16.2" cy="22" r="1.7" />
+            <path d="M14.5 27.5c.3-1.3 1.4-2.2 2.9-2.2 1.4 0 2.5.8 2.8 2.1" />
+          </svg>
+        </div>
+        <span class="send-modal-label">To Group</span>
+      </button>
+    </div>
+    
+        <!-- Cash In/Out Modal Backdrop & Popover -->
+    <div class="cash-modal-backdrop" id="cashInOutBackdrop" hidden></div>
+    <div class="cash-modal-card" id="cashInOutModal" role="dialog" aria-modal="true" aria-label="Cash In or Out Options" hidden>
+      <button type="button" class="cash-modal-option" data-cash-target="deposit">
+        <div class="cash-modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Downward deposit arrow -->
+            <line x1="25" y1="3" x2="25" y2="11" />
+            <polyline points="21.5 7.5 25 11 28.5 7.5" />
+            <!-- Banknote frame -->
+            <rect x="6" y="12" width="24" height="15" rx="2.5" />
+            <!-- Coin / emblem on banknote -->
+            <circle cx="14.5" cy="19.5" r="3.2" />
+            <line x1="21.5" y1="17" x2="26.5" y2="17" />
+            <line x1="21.5" y1="22" x2="26.5" y2="22" />
+          </svg>
+        </div>
+        <span class="cash-modal-label">Deposit<br />Cash</span>
+      </button>
+
+      <button type="button" class="cash-modal-option" data-cash-target="withdraw">
+        <div class="cash-modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Upward withdraw arrow -->
+            <line x1="25" y1="3" x2="25" y2="11" />
+            <polyline points="21.5 6.5 25 3 28.5 6.5" />
+            <!-- Banknote frame -->
+            <rect x="6" y="12" width="24" height="15" rx="2.5" />
+            <!-- Coin / emblem on banknote -->
+            <circle cx="14.5" cy="19.5" r="3.2" />
+            <line x1="21.5" y1="17" x2="26.5" y2="17" />
+            <line x1="21.5" y1="22" x2="26.5" y2="22" />
+          </svg>
+        </div>
+        <span class="cash-modal-label">Withdraw<br />Cash</span>
+      </button>
+    </div>
+
+
+
+    <!-- FIXED TOP ZONE -->
+    <div class="fixed-top-zone">
+      <header class="brand-header">
+        <img src="assets/logos/ethio-logo.png" alt="ethio telecom" class="brand-logo brand-logo--left" />
+        <img src="assets/logos/telebirr-logo.png" alt="telebirr" class="brand-logo brand-logo--right" />
+      </header>
+
+      <section class="hero-panel">
+        <div class="utility-row">
+          <div class="user-greeting">
+            <div class="avatar-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="8" r="4.2" />
+                <path d="M4.5 19.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6v1H4.5v-1z" />
+              </svg>
+            </div>
+
+            <div class="greeting-marquee-box">
+              <div class="greeting-marquee-track">
+                <span class="greeting-text">Selam, Firafis</span>
+                <span class="greeting-text" aria-hidden="true">Selam, Firafis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="utility-actions">
+                     <button type="button" class="icon-btn" id="searchBtn" aria-label="Search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="7" />
+    <line x1="20" y1="20" x2="16.35" y2="16.35" />
+  </svg>
+</button>
+   
+
+
+            <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+  </svg>
+</button>
+
+
+            <button type="button" class="lang-btn" id="langBtn" aria-label="Language" aria-haspopup="menu" aria-expanded="false">
+              <span id="langCodeLabel">Eng</span>
+              <svg viewBox="0 0 12 8" fill="currentColor">
+                <path d="M1 1.5L6 6.5L11 1.5H1Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="balance-main">
+          <div class="balance-label-row">
+            <span class="balance-label">Balance (ETB)</span>
+            <button type="button" class="eye-toggle" data-target="main-balance" aria-label="Toggle balance visibility">
+              <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+              <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <div class="balance-value balance-value--lg" id="main-balance" data-value="3000.00">******</div>
+        </div>
+
+        <div class="balance-sub-grid">
+          <div class="balance-sub-item">
+            <div class="balance-label-row balance-label-row--left">
+              <span class="balance-label balance-label--sub">Endekise (ETB)</span>
+              <button type="button" class="eye-toggle eye-toggle--sm" data-target="endekise-balance" aria-label="Toggle Endekise visibility">
+                <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+                <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="balance-value balance-value--sm" id="endekise-balance" data-value="--">******</div>
+          </div>
+
+          <div class="balance-sub-item">
+            <div class="balance-label-row balance-label-row--left">
+              <span class="balance-label balance-label--sub">Reward (ETB)</span>
+              <button type="button" class="eye-toggle eye-toggle--sm" data-target="reward-balance" aria-label="Toggle Reward visibility">
+                <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+                <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="balance-value balance-value--sm" id="reward-balance" data-value="0.00">******</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="promo-strip">
+        <div class="promo-marquee-track">
+          <span>ONE APP FOR ALL YOUR NEEDS!</span>
+          <span aria-hidden="true">ONE APP FOR ALL YOUR NEEDS!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ONLY SCROLLABLE MIDDLE VIEWPORT -->
+    <main class="grid-scroll-viewport" id="scrollViewport">
+      <!-- Top 4x2 Services Grid -->
+      <div class="services-grid">
+        <button type="button" class="service-card" data-service="send-money">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/Send.png" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Send<br />Money</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="cash-in-out">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/cash.png" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Cash In/<br />Out</span>
+        </button>
+
+        <button type="button" class="service-card service-card--has-badge" data-service="airtime-package">
+          <span class="promo-pill">Up to 35%</span>
+          <div class="service-icon-wrap">
+            <img src="assets/icons/package.png" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Airtime/<br />Buy<br />Package</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="zemen-gebeya">
+          <div class="service-icon-wrap">
+            <img style="border-radius: 50%;" src="assets/icons/zemen.jpeg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Zemen<br />GEBEYA</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="dashen">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/dashen.jpeg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Financial<br />Service<br />With<br />Dashen</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="cbe">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/cbe.jpeg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Financial<br />Service<br />With CBE</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="siinqee">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/siinqee.jpeg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Financial<br />Service<br />with<br />Siinqee</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="transfer-bank">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/transfer.jpg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Transfer<br />to Bank</span>
+        </button>
+      </div>
+
+      <!-- Looping Swipeable + Auto-Advancing Banner Carousel -->
+      <section class="banner-section" aria-label="Promotions">
+        <div class="banner-viewport" id="bannerViewport">
+          <div class="banner-track" id="bannerTrack">
+            <div class="banner-slide" data-slide="0">
+              <img src="assets/banners/fayda.jpg" alt="Link your telebirr with FAYDA" class="banner-img" />
+            </div>
+            <div class="banner-slide" data-slide="1">
+              <img src="assets/banners/zemenn.jpg" alt="telebirr promotional banner" class="banner-img" />
+            </div>
+          </div>
+        </div>
+
+        <div class="banner-dots" id="bannerDots" role="tablist" aria-label="Banner slides">
+          <button type="button" class="banner-dot is-active" data-index="0" aria-label="Slide 1"></button>
+          <button type="button" class="banner-dot" data-index="1" aria-label="Slide 2"></button>
+        </div>
+      </section>
+
+      <!-- Transaction Details Link Row -->
+      <div class="tx-details-row">
+        <button type="button" class="tx-details-link" id="txDetailsBtn">
+          <span>Transaction Details</span>
+          <svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 2L8 8L2 14" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lower 4x2 Services Grid (Ending with More) -->
+      <div class="services-grid services-grid--lower">
+        <button type="button" class="service-card" data-service="awash">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/awash.jpeg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Financial<br />Service<br />with<br />Awash</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="pay-merchant">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/merchant.jpg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">Pay for M<br />erchant</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="teleev-charging">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/charging.jpg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">teleEV C<br />harging</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="tolo-payment">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/tolo.png" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">TOLO<br />Payment</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="aa-traffic">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/traffic.jpeg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">AA<br />Traffic<br />Penalty<br />Payment</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="aatma-parking">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/traffic.jpeg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">AATMA<br />Parking<br />Payment</span>
+        </button>
+
+        <button type="button" class="service-card" data-service="device-financing">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/financing.jpg" alt="" class="service-icon" />
+          </div>
+          <span class="service-title">tele<br />Device Fi<br />nancing</span>
+        </button>
+
+        <button type="button" class="service-card service-card--more" data-service="more">
+          <div class="service-icon-wrap">
+            <img src="assets/icons/more.png" alt="" class="service-icon service-icon--more" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="more-plus-fallback" aria-hidden="true">+</span>
+          </div>
+          <span class="service-title">More</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- FIXED BOTTOM ZONE (Scan QR + FAB + Pagination Tabs) -->
+    <div class="fixed-bottom-zone">
+      <div class="cta-dock">
+        <button type="button" class="scan-qr-btn" id="scanQrBtn">
+          <svg class="qr-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8V5a2 2 0 0 1 2-2h3" />
+            <path d="M20 3h3a2 2 0 0 1 2 2v3" />
+            <path d="M25 20v3a2 2 0 0 1-2 2h-3" />
+            <path d="M8 25H5a2 2 0 0 1-2-2v-3" />
+            <rect x="7.5" y="7.5" width="4.5" height="4.5" rx="0.6" />
+            <rect x="16" y="7.5" width="4.5" height="4.5" rx="0.6" />
+            <rect x="7.5" y="16" width="4.5" height="4.5" rx="0.6" />
+            <line x1="5" y1="14" x2="23" y2="14" />
+            <path d="M16 16h2v2h-2zM19.5 19.5H21V21h-1.5z" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Scan QR</span>
+        </button>
+      </div>
+
+      <button type="button" class="fab-pin" aria-label="Nearby Agents">
+        <svg viewBox="0 0 24 24" fill="#8CC63F">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+        </svg>
+      </button>
+
+      <nav class="bottom-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-item is-active" data-tab="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+            <path d="M10 20v-6h4v6" />
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="payment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="16" height="12" rx="2" />
+            <line x1="3" y1="9.5" x2="19" y2="9.5" />
+            <circle cx="17.5" cy="16.5" r="3.5" fill="#8CC63F" />
+            <path d="M16.5 16.5h2M17.5 15.5v2" />
+          </svg>
+          <span>Payment</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="apps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" />
+          </svg>
+          <span>Apps</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="engage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.55L4 20.5l1.45-4.6A8.5 8.5 0 1 1 21 11.5Z" />
+            <circle cx="9.5" cy="11.5" r="0.8" fill="currentColor" />
+            <circle cx="12" cy="11.5" r="0.8" fill="currentColor" />
+            <circle cx="14.5" cy="11.5" r="0.8" fill="currentColor" />
+          </svg>
+          <span>Engage</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.8" />
+            <path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" />
+          </svg>
+          <span>Account</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+   
+  <script src="wallet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

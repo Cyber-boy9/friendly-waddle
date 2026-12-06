@@ -1,0 +1,903 @@
+:root {
+  --brand-green: #8CC63F;
+  --promo-orange: #F8A825;
+  --cta-blue: #0072BC;
+  --cta-blue-active: #005C99;
+  --surface-bg: #F2F4F7;
+  --card-bg: #FFFFFF;
+  --text-dark: #2B2F36;
+  --text-white: #FFFFFF;
+  --text-nav-muted: rgba(255, 255, 255, 0.72);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background-color: #E5E7EB;
+  font-family: 'Roboto', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile PWA Shell */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--surface-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =========================================
+   1. FIXED TOP ZONE
+   ========================================= */
+.fixed-top-zone {
+  flex-shrink: 0;
+  z-index: 20;
+  background-color: var(--brand-green);
+}
+
+.brand-header {
+  background: #FFFFFF;
+  padding: calc(8px + var(--safe-top)) 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+}
+
+.brand-logo {
+  display: block;
+  object-fit: contain;
+}
+
+.brand-logo--left {
+  height: 28px;
+  max-width: 145px;
+}
+
+.brand-logo--right {
+  height: 30px;
+  max-width: 115px;
+}
+
+.hero-panel {
+  background-color: var(--brand-green);
+  color: var(--text-white);
+  padding: 12px 16px 14px;
+}
+
+.utility-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.user-greeting {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  flex: 1;
+}
+
+.avatar-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  /*background: rgba(255, 255, 255, 0.22);*/
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar-badge svg {
+  width: 28px;
+  height: 28px;
+  margin-top: 4px;
+}
+
+/* Scoped Marquee for "Selam, Firafis" */
+.greeting-marquee-box {
+  position: relative;
+  width: 70px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.greeting-marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee-left 7s linear infinite;
+}
+
+.greeting-text {
+  font-size: 16.5px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  padding-right: 28px;
+  display: inline-block;
+}
+
+.utility-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.lang-btn svg {
+  width: 10px;
+  height: 7px;
+  opacity: 0.95;
+}
+
+/* Main & Sub Balances */
+.balance-main {
+  text-align: center;
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+.balance-label-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.balance-label-row--left {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.balance-label {
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: 0.15px;
+}
+
+.balance-label--sub {
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+.eye-toggle {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.eye-toggle svg {
+  width: 12px;
+  height: 12px;
+}
+
+.eye-toggle--sm svg {
+  width: 12px;
+  height: 12px;
+}
+
+.eye-toggle .icon-eye-closed {
+  display: block;
+}
+
+.eye-toggle .icon-eye-open {
+  display: none;
+}
+
+.eye-toggle.is-open .icon-eye-closed {
+  display: none;
+}
+
+.eye-toggle.is-open .icon-eye-open {
+  display: block;
+}
+
+.balance-value {
+  font-weight: 900;
+  color: #FFFFFF;
+  user-select: none;
+}
+
+.balance-value--lg {
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: 3.5px;
+  margin-top: 9px;
+}
+
+.balance-value--lg.is-revealed {
+  letter-spacing: 0.5px;
+  font-size: 25px;
+}
+
+.balance-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.balance-sub-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.balance-value--sm {
+  font-size: 17px;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+.balance-value--sm.is-revealed {
+  letter-spacing: 0.3px;
+}
+
+/* Orange Promo Strip Marquee */
+.promo-strip {
+  background-color: #fcba56;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px 50px 0 0;
+  height: 15px;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+  padding: 6px 0;
+  line-height: 1.2;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.promo-marquee-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  animation: marquee-left 11s linear infinite;
+}
+
+.promo-marquee-track span {
+  font-weight: bold;
+  display: inline-block;
+  padding-right: 72px;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   2. ONLY SCROLLABLE MIDDLE AREA
+   ========================================= */
+.grid-scroll-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--surface-bg);
+  padding: 16px 12px 24px;
+}
+
+.grid-scroll-viewport::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 4x2 Service Grids */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 8px;
+  row-gap: 12px;
+}
+
+.service-card {
+  position: relative;
+  background: var(--card-bg);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 4px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.service-card:active {
+  transform: scale(0.97);
+  background-color: #F9FAFB;
+}
+
+.promo-pill {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fcba56;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 3.5px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+
+.service-icon-wrap {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.service-icon {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.service-icon--more {
+  width: 30px;
+  height: 30px;
+}
+
+.more-plus-fallback {
+  display: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.8px solid #76B82A;
+  color: #76B82A;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.service-title {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.24;
+  color: #262A30;
+  word-break: break-word;
+}
+
+/* =========================================
+   3. SWIPEABLE LOOPING BANNER CAROUSEL
+   ========================================= */
+.banner-section {
+  margin-top: 14px;
+}
+
+.banner-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.banner-track {
+  display: flex;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.banner-track.is-dragging {
+  transition: none;
+}
+
+.banner-slide {
+  flex: 0 0 92%;
+  margin-right: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 80px;
+  background: #0B3B4C;
+}
+
+.banner-slide:last-child {
+  margin-right: 0;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Pagination Dots Below Banner */
+.banner-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.banner-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.6px solid var(--brand-green);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.banner-dot.is-active {
+  background-color: var(--brand-green);
+  transform: scale(1.05);
+}
+
+/* =========================================
+   4. TRANSACTION DETAILS ROW
+   ========================================= */
+.tx-details-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  margin-bottom: 12px;
+  padding-right: 2px;
+}
+
+.tx-details-link {
+  background: none;
+  border: none;
+  color: #0066B3;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.tx-details-link svg {
+  width: 9px;
+  height: 14px;
+  color: #0066B3;
+}
+
+.services-grid--lower {
+  padding-bottom: 8px;
+}
+
+/* =========================================
+   5. FIXED BOTTOM ZONE
+   ========================================= */
+.fixed-bottom-zone {
+  position: relative;
+  flex-shrink: 0;
+  background-color: var(--surface-bg);
+  z-index: 20;
+}
+
+.cta-dock {
+  padding: 8px 40px 14px;
+  background-color: var(--surface-bg);
+}
+
+.scan-qr-btn {
+  width: 100%;
+  height: 46px;
+  background-color: #0a84cc;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 114, 188, 0.24);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.scan-qr-btn:active {
+  background-color: var(--cta-blue-active);
+  transform: scale(0.985);
+}
+
+.qr-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.fab-pin {
+  position: absolute;
+  right: 12px;
+  bottom: calc(46px + var(--safe-bottom));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: none;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  z-index: 30;
+}
+
+.fab-pin svg {
+  width: 26px;
+  height: 26px;
+}
+
+.bottom-nav {
+  width: 100%;
+  height: calc(58px + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background-color: var(--brand-green);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: var(--text-nav-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.nav-item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-item.is-active {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* =========================================
+   LANGUAGE DROPDOWN MENU
+   ========================================= */
+.lang-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.24);
+  z-index: 45;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(86px + var(--safe-top));
+  right: 12px;
+  width: 120px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  z-index: 50;
+  transform-origin: top right;
+  animation: lang-pop-in 0.14s ease-out;
+}
+
+@keyframes lang-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.lang-option {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+  background: #FFFFFF;
+  border: none;
+  border-bottom: 1px solid #ECEEF2;
+  color: #2B2F36;
+  font-family: 'Roboto', 'Noto Sans Ethiopic', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.12s ease;
+}
+
+.lang-option:last-child {
+  border-bottom: none;
+}
+
+.lang-option:active,
+.lang-option:hover {
+  background-color: #F5F7FA;
+}
+
+.lang-option.is-selected {
+  font-weight: 500;
+  color: #1F242B;
+}
+
+/* =========================================
+   SEND MONEY POPUP MODAL
+   ========================================= */
+.send-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 48;
+  animation: send-fade-in 0.14s ease-out;
+}
+
+.send-modal-backdrop[hidden],
+.send-modal-card[hidden] {
+  display: none;
+}
+
+.send-modal-card {
+  position: absolute;
+  left: 4.5%;
+  top: 57%;
+  width: 50%;
+  max-width: 250px;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  z-index: 52;
+  animation: send-pop-in 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes send-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes send-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.send-modal-option {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px 12px 16px;
+  background-color: #FFFFFF;
+  border: none;
+  border-bottom: 1px solid #ECEEF2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.send-modal-option:last-child {
+  border-bottom: none;
+}
+
+.send-modal-option:active {
+  background-color: #F5F7FA;
+}
+
+.send-modal-icon {
+  width: 30px;
+  height: 30px;
+  color: #8CC63F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.send-modal-icon svg {
+  width: 38px;
+  height: 34px;
+}
+
+.send-modal-label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #262A30;
+}
+
+
+/* =========================================
+   CASH IN/OUT POPUP MODAL
+   ========================================= */
+.cash-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 48;
+  animation: cash-fade-in 0.14s ease-out;
+}
+
+.cash-modal-backdrop[hidden],
+.cash-modal-card[hidden] {
+  display: none;
+}
+
+.cash-modal-card {
+  position: absolute;
+  left: 24.5%;
+  top: 57%;
+  width: 50%;
+  max-width: 235px;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  z-index: 52;
+  animation: cash-pop-in 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cash-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cash-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.cash-modal-option {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px 12px 16px;
+  background-color: #FFFFFF;
+  border: none;
+  border-bottom: 1px solid #ECEEF2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.cash-modal-option:last-child {
+  border-bottom: none;
+}
+
+.cash-modal-option:active {
+  background-color: #F5F7FA;
+}
+
+.cash-modal-icon {
+  width: 30px;
+  height: 30px;
+  color: #8CC63F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cash-modal-icon svg {
+  width: 38px;
+  height: 34px;
+}
+
+.cash-modal-label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #262A30;
+}

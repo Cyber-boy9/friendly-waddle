@@ -1,0 +1,168 @@
+:root {
+  --bg-page: #F6F7F9;
+  --bg-header: #F7F8FA;
+  --bg-row: #FFFFFF;
+  --divider-color: #EFEFEF;
+  --text-primary: #1F242B;
+  --chevron-tint: #9CC954;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #E5E7EB;
+  font-family: 'Roboto', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.notif-page {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--safe-bottom);
+}
+
+/* Top Header Bar */
+.notif-topbar {
+  background-color: var(--bg-header);
+  padding: calc(12px + var(--safe-top)) 16px 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+}
+
+.notif-back-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #1A1E24;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.notif-back-btn:active {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.notif-back-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.notif-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1A1E24;
+  letter-spacing: 0.1px;
+}
+
+/* Notification Rows */
+.notif-content {
+  flex: 1;
+  background-color: var(--bg-page);
+}
+
+.notif-list {
+  background-color: var(--bg-row);
+  display: flex;
+  flex-direction: column;
+}
+
+.notif-row {
+  width: 100%;
+  min-height: 66px;
+  padding: 11px 18px 11px 16px;
+  background-color: var(--bg-row);
+  border: none;
+  border-bottom: 1px solid var(--divider-color);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.notif-row:last-child {
+  border-bottom: none;
+}
+
+.notif-row:active {
+  background-color: #F7F9FB;
+}
+
+/* Circular Category Icon Badges */
+.notif-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.notif-icon-circle--blue {
+  background-color: #2699FB;
+}
+
+.notif-icon-circle--green {
+  background-color: #14A42B;
+}
+
+.notif-icon-circle--orange {
+  background-color: #F4A623;
+}
+
+.notif-icon-circle--lime {
+  background-color: #8CC63F;
+}
+
+.notif-icon-circle--mint {
+  background-color: #2EC492;
+}
+
+.notif-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.notif-label {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 400;
+  color: #22262C;
+  line-height: 1.25;
+}
+
+.notif-chevron {
+  width: 9px;
+  height: 14px;
+  color: var(--chevron-tint);
+  flex-shrink: 0;
+}
