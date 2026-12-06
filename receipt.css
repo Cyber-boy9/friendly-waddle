@@ -38,6 +38,10 @@ body {
   padding-bottom: calc(18px + var(--safe-bottom));
 }
 
+section {
+  margin-bottom: 50px;
+}
+
 /* Top Bar: Download & Share */
 .receipt-topbar {
   padding: calc(14px + var(--safe-top)) 16px 8px;
@@ -48,6 +52,7 @@ body {
 }
 
 .receipt-top-action {
+  margin-top: 10px;
   background: transparent;
   border: none;
   color: var(--brand-green);
@@ -104,6 +109,7 @@ body {
 }
 
 .success-label {
+  margin-bottom: 50px;
   font-size: 12px;
   font-weight: 400;
   color: var(--brand-green);
