@@ -556,6 +556,7 @@ body {
 .fixed-bottom-zone {
   position: relative;
   flex-shrink: 0;
+  padding-bottom: calc(58px + var(--safe-bottom));
   background-color: var(--surface-bg);
   z-index: 20;
 }
@@ -618,13 +619,19 @@ body {
 }
 
 .bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
   width: 100%;
+  max-width: 430px;
   height: calc(58px + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
+  transform: translateX(-50%);
   background-color: var(--brand-green);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   align-items: center;
+  z-index: 20;
 }
 
 .nav-item {
