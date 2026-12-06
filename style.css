@@ -33,9 +33,13 @@ body {
 
 /* Mobile PWA Shell */
 .app-shell {
-  position: relative;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
   width: 100%;
   max-width: 430px;
+  height: 100vh;
   height: 100dvh;
   margin: 0 auto;
   background-color: var(--surface-bg);
