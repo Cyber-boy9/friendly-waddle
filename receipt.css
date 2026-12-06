@@ -36,11 +36,7 @@ body {
   display: flex;
   flex-direction: column;
   padding-bottom: calc(18px + var(--safe-bottom));
-}
-
-section {
-  margin-bottom: 50px;
-}
+} 
 
 /* Top Bar: Download & Share */
 .receipt-topbar {
@@ -93,6 +89,10 @@ section {
   padding-bottom: 24px;
 }
 
+main {
+  margin-bottom: 30px;
+}
+
 .success-badge {
   width: 32px;
   height: 32px;
@@ -109,7 +109,7 @@ section {
 }
 
 .success-label {
-  margin-bottom: 50px;
+  margin-bottom: 24px;
   font-size: 12px;
   font-weight: 400;
   color: var(--brand-green);
