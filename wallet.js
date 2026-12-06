@@ -10,6 +10,8 @@
     '911000003': 'Fasika',
     '911000004': 'Adisu',
     '914177184': 'Firafis',
+    '913762646': 'Getachew',
+    '913451246': 'Amanuel',
   };
 
   function getDefaultState() {
