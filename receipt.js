@@ -30,7 +30,7 @@ function populateReceiptDetails() {
   const receiverName = params.get('name') || 'Adisu';
   const txTime = params.get('time') || formatTimestamp(new Date());
   const usesDlPrefix = ['amanuel', 'getachew'].includes(receiverName.trim().toLowerCase());
-  const txNumber = params.get('tx') || generateTxNumber(usesDlPrefix ? 'DL' : '');
+  const txNumber = params.get('tx') || generateTxNumber(usesDlPrefix ? 'DL28' : '');
 
   const amountEl = document.getElementById('receiptAmount');
   const timeEl = document.getElementById('receiptTime');
