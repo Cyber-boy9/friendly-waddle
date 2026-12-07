@@ -13,10 +13,13 @@ function formatTimestamp(date) {
   return `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
-function generateTxNumber(prefix = '') {
+function generateTxNumber(prefix = '', randomDigitCount = 0) {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let result = prefix;
-  for (let i = prefix.length; i < 10; i += 1) {
+  for (let i = 0; i < randomDigitCount; i += 1) {
+    result += Math.floor(Math.random() * 10);
+  }
+  while (result.length < 10) {
     result += chars.charAt(Math.floor(Math.random() * chars.length));
   }
   return result;
@@ -29,9 +32,13 @@ function populateReceiptDetails() {
   const formattedTotal = Number.isNaN(rawTotal) ? '51.00' : Math.abs(rawTotal).toFixed(2);
   const receiverName = params.get('name') || 'Adisu';
   const txTime = params.get('time') || formatTimestamp(new Date());
-  const txPrefixes = { amanuel: 'DL28', getachew: 'DL28', ezana: 'DL' };
-  const txPrefix = txPrefixes[receiverName.trim().toLowerCase()] || '';
-  const txNumber = params.get('tx') || generateTxNumber(txPrefix);
+  const normalizedName = receiverName.trim().toLowerCase();
+  const txPrefixes = { amanuel: 'DL28', getachew: 'DL28' };
+  const txNumber = params.get('tx') || (
+    normalizedName === 'ezana'
+      ? generateTxNumber('DL', 2)
+      : generateTxNumber(txPrefixes[normalizedName] || '')
+  );
 
   const amountEl = document.getElementById('receiptAmount');
   const timeEl = document.getElementById('receiptTime');
