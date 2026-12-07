@@ -11,7 +11,7 @@
     '911000004': 'Adisu',
     '914177184': 'Firafis',
     '913762646': 'Getachew',
-    '913451246': 'Amanuel',
+    '980282731': 'Amanuel',
   };
 
   function getDefaultState() {
