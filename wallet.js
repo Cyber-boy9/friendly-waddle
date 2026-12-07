@@ -12,6 +12,7 @@
     '914177184': 'Firafis',
     '913762646': 'Getachew',
     '980282731': 'Amanuel',
+    '951816518': 'Ezana',
   };
 
   function getDefaultState() {

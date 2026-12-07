@@ -29,8 +29,9 @@ function populateReceiptDetails() {
   const formattedTotal = Number.isNaN(rawTotal) ? '51.00' : Math.abs(rawTotal).toFixed(2);
   const receiverName = params.get('name') || 'Adisu';
   const txTime = params.get('time') || formatTimestamp(new Date());
-  const usesDlPrefix = ['amanuel', 'getachew'].includes(receiverName.trim().toLowerCase());
-  const txNumber = params.get('tx') || generateTxNumber(usesDlPrefix ? 'DL28' : '');
+  const txPrefixes = { amanuel: 'DL28', getachew: 'DL28', ezana: 'DL' };
+  const txPrefix = txPrefixes[receiverName.trim().toLowerCase()] || '';
+  const txNumber = params.get('tx') || generateTxNumber(txPrefix);
 
   const amountEl = document.getElementById('receiptAmount');
   const timeEl = document.getElementById('receiptTime');
