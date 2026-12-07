@@ -13,10 +13,10 @@ function formatTimestamp(date) {
   return `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
-function generateTxNumber() {
+function generateTxNumber(prefix = '') {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let result = '';
-  for (let i = 0; i < 10; i += 1) {
+  let result = prefix;
+  for (let i = prefix.length; i < 10; i += 1) {
     result += chars.charAt(Math.floor(Math.random() * chars.length));
   }
   return result;
@@ -29,7 +29,8 @@ function populateReceiptDetails() {
   const formattedTotal = Number.isNaN(rawTotal) ? '51.00' : Math.abs(rawTotal).toFixed(2);
   const receiverName = params.get('name') || 'Adisu';
   const txTime = params.get('time') || formatTimestamp(new Date());
-  const txNumber = params.get('tx') || generateTxNumber();
+  const usesDlPrefix = ['amanuel', 'getachew'].includes(receiverName.trim().toLowerCase());
+  const txNumber = params.get('tx') || generateTxNumber(usesDlPrefix ? 'DL' : '');
 
   const amountEl = document.getElementById('receiptAmount');
   const timeEl = document.getElementById('receiptTime');
