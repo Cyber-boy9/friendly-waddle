@@ -33,7 +33,7 @@ function populateReceiptDetails() {
   const receiverName = params.get('name') || 'Adisu';
   const txTime = params.get('time') || formatTimestamp(new Date());
   const normalizedName = receiverName.trim().toLowerCase();
-  const txPrefixes = { amanuel: 'DL28', getachew: 'DL28' };
+  const txPrefixes = { amanuel: 'DL28', getachew: 'DL28', abebe: 'DL28' };
   const txNumber = params.get('tx') || (
     normalizedName === 'ezana'
       ? generateTxNumber('DL', 2)

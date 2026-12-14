@@ -15,6 +15,7 @@
     '980282731': 'Amanuel',
     '951816518': 'Ezana',
     '952636568': 'Meriyem',
+    '963825398': 'Abebe',
   };
 
   function getDefaultState() {
