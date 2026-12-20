@@ -47,10 +47,19 @@
       <section class="amount-card" id="amountCard">
         <label for="amountDisplay" class="amount-card-label">Amount</label>
 
-        <div class="amount-field-row" id="amountFieldTrigger" role="button" tabindex="0" aria-label="Enter amount in ETB">
+        <div class="amount-field-row" id="amountFieldTrigger">
           <div class="amount-value-wrap">
-            <span class="amount-text" id="amountDisplay"></span>
-            <span class="amount-caret is-visible" id="amountCaret" aria-hidden="true"></span>
+            <input
+              type="text"
+              class="amount-text"
+              id="amountDisplay"
+              inputmode="none"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              maxlength="10"
+              aria-label="Amount in ETB"
+            />
           </div>
           <span class="amount-currency">(ETB)</span>
         </div>

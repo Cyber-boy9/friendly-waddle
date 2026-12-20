@@ -11,6 +11,7 @@
   --link-blue: #3B73B9;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --keypad-reserved-height: clamp(194px, calc(28vh + 56px), 259px);
 }
 
 *,
@@ -94,7 +95,7 @@ body {
   -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
-  padding-bottom: 6px;
+  padding-bottom: calc(var(--keypad-reserved-height) + var(--safe-bottom) + 6px);
 }
 
 /* Receiver Block */
@@ -186,29 +187,21 @@ body {
 }
 
 .amount-text {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
   font-size: 24px;
   font-weight: 600;
   color: #1F242B;
   letter-spacing: 0.3px;
-  word-break: break-all;
-}
-
-.amount-caret {
-  display: none;
-  width: 2px;
-  height: 25px;
-  background-color: var(--brand-green);
-  margin-left: 1px;
-  animation: caret-blink 1s step-end infinite;
-}
-
-.amount-caret.is-visible {
-  display: inline-block;
-}
-
-@keyframes caret-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  caret-color: var(--brand-green);
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .amount-currency {
@@ -262,21 +255,26 @@ body {
    BUILT-IN SLIDE-DOWN NUMERIC KEYPAD
    ========================================= */
 .keypad-dock {
-  position: relative;
-  flex-shrink: 0;
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
   background-color: var(--keypad-bg);
   padding: 4px 8px calc(8px + var(--safe-bottom));
   z-index: 20;
+  transform: translateX(-50%);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   will-change: transform;
 }
 
 .keypad-dock.is-hidden {
-  position: absolute;
-  left: 0;
-  right: 0;
+  position: fixed;
+  left: 50%;
+  right: auto;
+  width: 100%;
   bottom: 0;
-  transform: translateY(100%);
+  transform: translate(-50%, 100%);
   opacity: 0;
   pointer-events: none;
 }

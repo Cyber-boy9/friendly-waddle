@@ -59,7 +59,6 @@ function initBuiltInKeypad() {
   const amountFieldTrigger = document.getElementById('amountFieldTrigger');
   const blankReopenZone = document.getElementById('blankReopenZone');
   const amountDisplay = document.getElementById('amountDisplay');
-  const amountCaret = document.getElementById('amountCaret');
   const backspaceKey = document.getElementById('backspaceKey');
   const okKey = document.getElementById('okKey');
 
@@ -69,20 +68,46 @@ function initBuiltInKeypad() {
 
   function showKeypad() {
     keypadDock.classList.remove('is-hidden');
-    if (amountCaret) amountCaret.classList.add('is-visible');
+    amountDisplay.focus({ preventScroll: true });
   }
 
   function hideKeypad() {
     keypadDock.classList.add('is-hidden');
-    if (amountCaret) amountCaret.classList.remove('is-visible');
+    amountDisplay.blur();
+  }
+
+  function normalizeAmount(value) {
+    const commaCount = (value.match(/,/g) || []).length;
+    const normalizedValue = value.includes('.')
+      ? value.replace(/,/g, '')
+      : commaCount === 1
+        ? value.replace(',', '.')
+        : value.replace(/,/g, '');
+    const normalized = normalizedValue.replace(/[^\d.]/g, '');
+    const decimalIndex = normalized.indexOf('.');
+    const integerPart = (decimalIndex === -1 ? normalized : normalized.slice(0, decimalIndex))
+      .replace(/\D/g, '')
+      .slice(0, 10);
+
+    if (decimalIndex === -1 || integerPart.length >= 10) return integerPart;
+
+    const maxDecimalPlaces = Math.min(2, 9 - integerPart.length);
+    const fractionalPart = normalized.slice(decimalIndex + 1).replace(/\D/g, '').slice(0, maxDecimalPlaces);
+    return `${integerPart}.${fractionalPart}`;
   }
 
   function syncAmountUI() {
-    amountDisplay.textContent = rawAmount;
+    amountDisplay.value = rawAmount;
+    amountDisplay.setSelectionRange(rawAmount.length, rawAmount.length);
     const numericVal = parseFloat(rawAmount);
     const isValid = !Number.isNaN(numericVal) && numericVal > 0;
     okKey.disabled = !isValid;
   }
+
+  amountDisplay.addEventListener('input', () => {
+    rawAmount = normalizeAmount(amountDisplay.value);
+    syncAmountUI();
+  });
 
   if (hideKeypadBtn) {
     hideKeypadBtn.addEventListener('click', (e) => {
@@ -93,12 +118,6 @@ function initBuiltInKeypad() {
 
   if (amountFieldTrigger) {
     amountFieldTrigger.addEventListener('click', showKeypad);
-    amountFieldTrigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        showKeypad();
-      }
-    });
   }
 
   if (blankReopenZone) {
@@ -300,7 +319,7 @@ function initPinModal() {
 
       if (pinDigits.length === 6) {
         const enteredPin = pinDigits.join('');
-        const originalNum = parseFloat(amountDisplay ? amountDisplay.textContent.trim() : '0');
+        const originalNum = parseFloat(amountDisplay ? amountDisplay.value.trim() : '0');
         const receiverName = document.getElementById('receiverName')?.textContent.trim() || 'Receiver';
         const receiverPhone = document.getElementById('receiverPhone')?.textContent.trim() || '';
 
