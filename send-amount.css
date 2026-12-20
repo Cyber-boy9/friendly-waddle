@@ -36,6 +36,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 430px;
+  height: 100vh;
   height: 100dvh;
   margin: 0 auto;
   background-color: var(--page-bg);
@@ -305,8 +306,8 @@ body {
 .keypad-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 50px);
-  gap: 7px;
+  grid-template-rows: repeat(4, clamp(36px, 7vh, 50px));
+  gap: clamp(4px, 0.8vh, 7px);
 }
 
 .key-btn {
