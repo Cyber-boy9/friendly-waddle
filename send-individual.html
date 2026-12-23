@@ -131,6 +131,36 @@
       </section>
     </main>
     
+    <div class="receiver-name-backdrop" id="receiverNameBackdrop" hidden></div>
+    <section
+      class="receiver-name-modal"
+      id="receiverNameModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="receiverNameTitle"
+      hidden
+    >
+      <form id="receiverNameForm" novalidate>
+        <h2 class="receiver-name-title" id="receiverNameTitle">Who are you sending to?</h2>
+        <p class="receiver-name-description">We don't have a saved name for this number. Enter a name to continue.</p>
+        <label class="receiver-name-label" for="receiverNameInput">Recipient name</label>
+        <input
+          type="text"
+          class="receiver-name-input"
+          id="receiverNameInput"
+          name="recipientName"
+          maxlength="40"
+          autocomplete="name"
+          required
+        />
+        <p class="receiver-name-error" id="receiverNameError" role="alert" hidden>Please enter a name to continue.</p>
+        <div class="receiver-name-actions">
+          <button type="button" class="receiver-name-cancel" id="cancelReceiverNameBtn">Cancel</button>
+          <button type="submit" class="receiver-name-continue">Continue</button>
+        </div>
+      </form>
+    </section>
+
         <!-- Loading Progress Backdrop & Centered Spinner Card -->
     <div class="loading-backdrop" id="sendLoadingBackdrop" hidden></div>
     <div class="loading-card" id="sendLoadingModal" role="status" aria-live="polite" aria-label="Verifying mobile number" hidden>

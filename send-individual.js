@@ -13,6 +13,9 @@ function initSendBackNavigation() {
   if (!backBtn) return;
 
   const goBack = () => {
+    const namePrompt = document.getElementById('receiverNameModal');
+    if (namePrompt && !namePrompt.hidden) return;
+
     if (window.history.length > 1) {
       window.history.back();
     } else {
@@ -33,10 +36,17 @@ function initPhoneForm() {
   const matchedNameEl = document.getElementById('matchedContactName');
   const loadingBackdrop = document.getElementById('sendLoadingBackdrop');
   const loadingModal = document.getElementById('sendLoadingModal');
+  const nameBackdrop = document.getElementById('receiverNameBackdrop');
+  const nameModal = document.getElementById('receiverNameModal');
+  const nameForm = document.getElementById('receiverNameForm');
+  const nameInput = document.getElementById('receiverNameInput');
+  const nameError = document.getElementById('receiverNameError');
+  const cancelNameBtn = document.getElementById('cancelReceiverNameBtn');
 
   if (!mobileInput || !nextBtn) return;
 
   let isProcessing = false;
+  let pendingPhone = '';
 
   if (matchedNameEl) {
     matchedNameEl.textContent = '';
@@ -65,6 +75,37 @@ function initPhoneForm() {
     syncNextState();
   }
 
+  function closeNamePrompt() {
+    if (nameBackdrop) nameBackdrop.hidden = true;
+    if (nameModal) nameModal.hidden = true;
+    if (nameError) nameError.hidden = true;
+  }
+
+  function openNamePrompt(phone) {
+    pendingPhone = phone;
+    if (nameInput) nameInput.value = '';
+    if (nameError) nameError.hidden = true;
+    if (nameBackdrop) nameBackdrop.hidden = false;
+    if (nameModal) nameModal.hidden = false;
+    if (nameInput) nameInput.focus();
+  }
+
+  function continueToAmount(phone, receiverName) {
+    if (!phone || !receiverName || isProcessing) return;
+    isProcessing = true;
+    showLoading();
+
+    window.setTimeout(() => {
+      hideLoading();
+      document.dispatchEvent(
+        new CustomEvent('telebirr:sendIndividualVerified', {
+          detail: { phone: `+${phone}`, name: receiverName },
+        })
+      );
+      window.location.href = `send-amount.html?phone=${encodeURIComponent(phone)}&name=${encodeURIComponent(receiverName)}`;
+    }, 1800);
+  }
+
   mobileInput.addEventListener('input', syncNextState);
 
   if (pasteBtn && navigator.clipboard && navigator.clipboard.readText) {
@@ -84,23 +125,44 @@ function initPhoneForm() {
   nextBtn.addEventListener('click', () => {
     if (nextBtn.disabled || isProcessing) return;
 
-    const local9 = mobileInput.value;
-    const fullNumber = `251${local9}`;
+    const fullNumber = `251${mobileInput.value}`;
     const receiverName = window.TelebirrWallet
-      ? window.TelebirrWallet.lookupContactName(local9)
+      ? window.TelebirrWallet.lookupContactName(mobileInput.value)
       : 'telebirr User';
 
-    showLoading();
+    if (receiverName === 'telebirr User') {
+      openNamePrompt(fullNumber);
+      return;
+    }
 
-    window.setTimeout(() => {
-      hideLoading();
-      document.dispatchEvent(
-        new CustomEvent('telebirr:sendIndividualVerified', {
-          detail: { phone: `+${fullNumber}`, name: receiverName },
-        })
-      );
-      window.location.href = `send-amount.html?phone=${encodeURIComponent(fullNumber)}&name=${encodeURIComponent(receiverName)}`;
-    }, 1800);
+    continueToAmount(fullNumber, receiverName);
+  });
+
+  if (nameForm) {
+    nameForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const receiverName = nameInput ? nameInput.value.trim() : '';
+      if (!receiverName) {
+        if (nameError) nameError.hidden = false;
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      closeNamePrompt();
+      continueToAmount(pendingPhone, receiverName);
+    });
+  }
+
+  if (cancelNameBtn) {
+    cancelNameBtn.addEventListener('click', closeNamePrompt);
+  }
+  if (nameBackdrop) {
+    nameBackdrop.addEventListener('click', closeNamePrompt);
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nameModal && !nameModal.hidden) {
+      closeNamePrompt();
+    }
   });
 
   syncNextState();

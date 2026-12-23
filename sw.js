@@ -1,4 +1,4 @@
-const CACHE_NAME = 'telebirr-wallet-cache-v13';
+const CACHE_NAME = 'telebirr-wallet-cache-v14';
 const APP_SHELL = [
   './',
   'index.html',

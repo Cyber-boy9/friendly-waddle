@@ -256,6 +256,108 @@ body {
   transform: scale(0.985);
 }
 
+.receiver-name-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  z-index: 70;
+}
+
+.receiver-name-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(390px, calc(100% - 32px));
+  padding: 22px 18px 18px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  transform: translate(-50%, -50%);
+  z-index: 75;
+}
+
+.receiver-name-backdrop[hidden],
+.receiver-name-modal[hidden] {
+  display: none;
+}
+
+.receiver-name-title {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.receiver-name-description {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.receiver-name-label {
+  display: block;
+  margin-top: 18px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.receiver-name-input {
+  width: 100%;
+  height: 44px;
+  margin-top: 7px;
+  padding: 0 12px;
+  border: 1px solid #D9DCE2;
+  border-radius: 9px;
+  outline: none;
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.receiver-name-input:focus {
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgba(140, 198, 63, 0.16);
+}
+
+.receiver-name-error {
+  margin-top: 7px;
+  color: #D92D20;
+  font-size: 12px;
+}
+
+.receiver-name-error[hidden] {
+  display: none;
+}
+
+.receiver-name-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.receiver-name-actions button {
+  min-width: 94px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.receiver-name-cancel {
+  background: #F1F3F5;
+  color: #38404A;
+}
+
+.receiver-name-continue {
+  background: var(--cta-blue);
+  color: #FFFFFF;
+}
+
 /* =========================================
    3. RECENT RECEIVERS SECTION
    ========================================= */
