@@ -100,6 +100,23 @@
     return foundRecent ? foundRecent.name : 'telebirr User';
   }
 
+  function generateTransactionNumber(receiverName) {
+    const name = String(receiverName || '').trim().toLowerCase();
+    const prefixes = { amanuel: 'DL28', getachew: 'DL28', abebe: 'DL28', fasika: 'DL28' };
+    const prefix = name === 'ezana' ? 'DL' : (prefixes[name] || '');
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let result = prefix;
+
+    if (name === 'ezana') {
+      result += `${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)}`;
+    }
+
+    while (result.length < 10) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+  }
+
   function recordTransfer({ name, phone, amount, fee = SERVICE_FEE_ETB }) {
     const amtNum = Number(amount);
     const feeNum = Number(fee);
@@ -158,6 +175,7 @@
     setBalanceVisible,
     normalizeLocalPhone,
     lookupContactName,
+    generateTransactionNumber,
     recordTransfer,
   };
 })();

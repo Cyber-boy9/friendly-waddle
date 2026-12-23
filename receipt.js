@@ -1,5 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
   const txData = populateReceiptDetails();
+  const smsStatus = new URLSearchParams(window.location.search).get('sms');
+  if (smsStatus) {
+    const messages = {
+      accepted: 'SMS confirmation accepted for delivery.',
+      failed: 'SMS confirmation could not be sent; the simulated transaction is still recorded.',
+      'not-configured': 'SMS is not configured yet.',
+      offline: 'No internet connection; SMS confirmation was not sent.',
+      unknown: 'SMS status is unknown. Check your phone before retrying.',
+    };
+    if (messages[smsStatus]) showSaveToast(messages[smsStatus]);
+  }
   initReceiptActions(txData);
   initQrPreviewModal(txData);
   initReceiptBannerCarousel({
@@ -32,12 +43,10 @@ function populateReceiptDetails() {
   const formattedTotal = Number.isNaN(rawTotal) ? '51.00' : Math.abs(rawTotal).toFixed(2);
   const receiverName = params.get('name') || 'Adisu';
   const txTime = params.get('time') || formatTimestamp(new Date());
-  const normalizedName = receiverName.trim().toLowerCase();
-  const txPrefixes = { amanuel: 'DL28', getachew: 'DL28', abebe: 'DL28', fasika: 'DL28' };
   const txNumber = params.get('tx') || (
-    normalizedName === 'ezana'
-      ? generateTxNumber('DL', 2)
-      : generateTxNumber(txPrefixes[normalizedName] || '')
+    window.TelebirrWallet
+      ? window.TelebirrWallet.generateTransactionNumber(receiverName)
+      : generateTxNumber()
   );
 
   const amountEl = document.getElementById('receiptAmount');

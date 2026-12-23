@@ -5,6 +5,33 @@ document.addEventListener('DOMContentLoaded', () => {
   initPinModal();
 });
 
+async function sendOwnerTransferSms(payload) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const response = await fetch('/api/sms/transaction', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const result = await response.json().catch(() => ({}));
+    if (response.ok && result.accepted) return 'accepted';
+    if (result.code === 'SMS_NOT_CONFIGURED') return 'not-configured';
+    return 'failed';
+  } catch {
+    return 'unknown';
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
+function generateFallbackTransactionId() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+}
+
 function initReceiverInfo() {
   const nameEl = document.getElementById('receiverName');
   const phoneEl = document.getElementById('receiverPhone');
@@ -318,7 +345,6 @@ function initPinModal() {
       renderPinBoxes();
 
       if (pinDigits.length === 6) {
-        const enteredPin = pinDigits.join('');
         const originalNum = parseFloat(amountDisplay ? amountDisplay.value.trim() : '0');
         const receiverName = document.getElementById('receiverName')?.textContent.trim() || 'Receiver';
         const receiverPhone = document.getElementById('receiverPhone')?.textContent.trim() || '';
@@ -328,10 +354,7 @@ function initPinModal() {
           if (loadingBackdrop) loadingBackdrop.hidden = false;
           if (loadingModal) loadingModal.hidden = false;
 
-          window.setTimeout(() => {
-            if (loadingBackdrop) loadingBackdrop.hidden = true;
-            if (loadingModal) loadingModal.hidden = true;
-
+          window.setTimeout(async () => {
             const txResult = window.TelebirrWallet
               ? window.TelebirrWallet.recordTransfer({
                   name: receiverName,
@@ -344,19 +367,32 @@ function initPinModal() {
                   receiverName,
                 };
 
-            document.dispatchEvent(
-              new CustomEvent('telebirr:pinConfirmed', {
-                detail: {
-                  pin: enteredPin,
-                  name: txResult.receiverName || receiverName,
-                  phone: receiverPhone,
-                  total: txResult.totalAmount || (pinTotalAmount ? pinTotalAmount.textContent.trim() : '0.00'),
-                },
-              })
-            );
-
             if (txResult.ok) {
-              window.location.href = `receipt.html?name=${encodeURIComponent(txResult.receiverName)}&total=${encodeURIComponent(txResult.totalAmount)}`;
+              const transferName = txResult.receiverName || receiverName;
+              const totalAmount = txResult.totalAmount || (pinTotalAmount ? pinTotalAmount.textContent.trim() : '0.00');
+              const transactionId = window.TelebirrWallet
+                ? window.TelebirrWallet.generateTransactionNumber(transferName)
+                : generateFallbackTransactionId();
+              const smsStatus = navigator.onLine
+                ? await sendOwnerTransferSms({
+                    amount: originalNum.toFixed(2),
+                    total: totalAmount,
+                    recipientName: transferName,
+                    transactionId,
+                  })
+                : 'offline';
+              if (loadingBackdrop) loadingBackdrop.hidden = true;
+              if (loadingModal) loadingModal.hidden = true;
+              const receiptParams = new URLSearchParams({
+                name: transferName,
+                total: totalAmount,
+                tx: transactionId,
+                sms: smsStatus,
+              });
+              window.location.href = `receipt.html?${receiptParams.toString()}`;
+            } else {
+              if (loadingBackdrop) loadingBackdrop.hidden = true;
+              if (loadingModal) loadingModal.hidden = true;
             }
           }, 1800);
         }, 200);
