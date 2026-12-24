@@ -114,13 +114,13 @@ async function handler(req, res) {
     return respond(res, 429, { code: 'SMS_RATE_LIMITED' });
   }
 
-  const ownerName = String(process.env.SMS_OWNER_NAME || 'there')
+  const ownerName = String(process.env.SMS_OWNER_NAME || 'Abel')
     .replace(/[\u0000-\u001f\u007f]/g, '')
     .trim()
     .slice(0, 40) || 'there';
   const serviceFee = (Number(transaction.total) - Number(transaction.amount)).toFixed(2);
   const timestamp = formatTransactionTime(new Date(now));
-  const text = `DEMO / SIMULATED - no real money moved.\n\nDear ${ownerName},\nYou transferred ETB ${transaction.amount} to ${transaction.recipientName} on ${timestamp}. Your transaction number is ${transaction.transactionId}. The service fee is ETB ${serviceFee} and the total demo debit is ETB ${transaction.total}.\n\nThank you for trying the telebirr demo.`;
+  const text = `Dear ${ownerName},\nYou transferred ETB ${transaction.amount} to ${transaction.recipientName} on ${timestamp}. Your transaction number is ${transaction.transactionId}. The service fee is  ETB 1.87 and 15% VAT on the service fee is ETB 0.13. Your current E-Money Account  balance is ETB ${transaction.total}.\n\nThank you for trying the telebirr demo.`;
   try {
     const provider = await sendWithSmsEthiopia({ apiKey, phone, text });
     if (!provider.accepted) {
