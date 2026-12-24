@@ -61,6 +61,19 @@ function pruneMaps(now) {
   }
 }
 
+function formatTransactionTime(date) {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Addis_Ababa',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).format(date).replace(',', '');
+}
+
 async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -101,7 +114,13 @@ async function handler(req, res) {
     return respond(res, 429, { code: 'SMS_RATE_LIMITED' });
   }
 
-  const text = `SIMULATED: You sent ETB ${transaction.amount} to ${transaction.recipientName}; total debit ETB ${transaction.total}. Ref ${transaction.transactionId}. No real money moved.`;
+  const ownerName = String(process.env.SMS_OWNER_NAME || 'there')
+    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .trim()
+    .slice(0, 40) || 'there';
+  const serviceFee = (Number(transaction.total) - Number(transaction.amount)).toFixed(2);
+  const timestamp = formatTransactionTime(new Date(now));
+  const text = `DEMO / SIMULATED - no real money moved.\n\nDear ${ownerName},\nYou transferred ETB ${transaction.amount} to ${transaction.recipientName} on ${timestamp}. Your transaction number is ${transaction.transactionId}. The service fee is ETB ${serviceFee} and the total demo debit is ETB ${transaction.total}.\n\nThank you for trying the telebirr demo.`;
   try {
     const provider = await sendWithSmsEthiopia({ apiKey, phone, text });
     if (!provider.accepted) {

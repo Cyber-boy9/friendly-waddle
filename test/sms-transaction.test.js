@@ -9,6 +9,7 @@ function configureSms() {
   process.env.SMS_ENABLED = 'true';
   process.env.SMS_PROVIDER = 'smsethiopia';
   process.env.SMSETHIOPIA_API_KEY = 'test-key';
+  process.env.SMS_OWNER_NAME = 'Firafis';
   process.env.SMS_OWNER_PHONE = '0912345678';
   process.env.SMS_APP_ORIGIN = 'https://friendly-waddle-ten.vercel.app';
 }
@@ -111,8 +112,13 @@ test('sends a simulated confirmation only to the configured owner number', async
   assert.equal(requestedUrl, 'https://smsethiopia.com/api/v2/sms/send');
   assert.equal(requestedOptions.headers.KEY, 'test-key');
   assert.equal(JSON.parse(requestedOptions.body).msisdn, '251912345678');
-  assert.match(JSON.parse(requestedOptions.body).text, /SIMULATED/);
-  assert.match(JSON.parse(requestedOptions.body).text, /No real money moved/);
+  assert.match(JSON.parse(requestedOptions.body).text, /^DEMO \/ SIMULATED - no real money moved\./);
+  assert.match(JSON.parse(requestedOptions.body).text, /Dear Firafis,/);
+  assert.match(JSON.parse(requestedOptions.body).text, /You transferred ETB 10\.00 to Fasika on \d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}\./);
+  assert.match(JSON.parse(requestedOptions.body).text, /transaction number is DL28AB1234/);
+  assert.match(JSON.parse(requestedOptions.body).text, /service fee is ETB 2\.00/);
+  assert.match(JSON.parse(requestedOptions.body).text, /total demo debit is ETB 12\.00/);
+  assert.match(JSON.parse(requestedOptions.body).text, /Thank you for trying the telebirr demo\./);
   assert.doesNotMatch(requestedOptions.body, /654321|09119999999/);
 });
 

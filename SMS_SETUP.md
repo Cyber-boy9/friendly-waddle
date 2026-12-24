@@ -9,10 +9,11 @@ In the Vercel project settings, add these variables for the Production environme
 - `SMS_ENABLED`: `true` to enable sending; leave `false` until you are ready.
 - `SMS_PROVIDER`: `smsethiopia`
 - `SMSETHIOPIA_API_KEY`: your provider API key (keep it in Vercel, never in the repository or PWA).
+- `SMS_OWNER_NAME`: the name used in the demo greeting, such as `Firafis`.
 - `SMS_OWNER_PHONE`: your own Ethiopian mobile number, such as `2519XXXXXXXX`.
 - `SMS_APP_ORIGIN`: the exact origin users open, for example `https://friendly-waddle-ten.vercel.app` (no trailing slash).
 
-Redeploy after changing environment variables. Leave SMS disabled until the API key and destination number are configured and the destination is whitelisted with SMSEthiopia. The app does not send SMS while offline. A provider acceptance is not a guarantee of handset delivery.
+Redeploy after changing environment variables. Leave SMS disabled until the API key and destination number are configured and the destination is whitelisted with SMSEthiopia. The app does not send SMS while offline. A provider acceptance is not a guarantee of handset delivery. Messages are labeled as demo/simulated, show the service fee used by the app and total demo debit, and omit tax and current-balance claims because the app does not calculate those separately or authoritatively.
 
 ## Provider integration
 
